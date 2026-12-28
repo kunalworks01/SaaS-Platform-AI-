@@ -1,6 +1,6 @@
 {
   "name": "Freeternity.tech",
-  "description": "Multi-tenant B2B SaaS admin dashboard template with tenant switcher, role permissions, staged feature flags, usage billing, webhooks, and audit logs.",
+  "description": "Multi-tenant B2B SaaS admin dashboard template with tenant switcher, role permissions, staged feature flags, usage billing, webhooks, audit logs, and an embedded Freeternity Merchant Admin (products, orders, X-Ray, layout, gallery).",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

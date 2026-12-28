@@ -1,0 +1,50 @@
+/* Layout Builder (Admin tab) — standalone widget builder styles.
+   All selectors are lb-prefixed to avoid collisions with the host admin. */
+.lb-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.lb-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lb-device-switch{display:inline-flex;border:1px solid #e3e8ef;border-radius:999px;overflow:hidden}
+.lb-device-switch button{border:0;background:#fff;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;color:#475569}
+.lb-device-switch button.active{background:#0b1b33;color:#fff}
+.lb-presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lb-grid{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:1100px){.lb-grid{grid-template-columns:1fr}}
+.lb-col{min-width:0}
+.lb-outline{display:flex;flex-direction:column;gap:6px}
+.lb-row{display:flex;align-items:center;gap:8px;border:1px solid #e3e8ef;border-radius:10px;padding:8px 10px;background:#fff;cursor:pointer}
+.lb-row.active{border-color:#ff6b1a;box-shadow:0 0 0 1px #ff6b1a inset}
+.lb-row-hidden{opacity:.55}
+.lb-row.lb-drop-before{box-shadow:0 -3px 0 #ff6b1a}
+.lb-row.lb-drop-after{box-shadow:0 3px 0 #ff6b1a}
+.lb-drag{cursor:grab;color:#94a3b8;padding:2px 4px;user-select:none}
+.lb-drag:active{cursor:grabbing}
+.lb-title{flex:1;font-size:.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-actions{display:inline-flex;gap:4px}
+.lb-actions button{border:1px solid #e3e8ef;background:#f8fafc;border-radius:7px;width:26px;height:26px;font-size:.78rem;cursor:pointer;color:#334155}
+.lb-actions button:disabled{opacity:.35;cursor:default}
+.lb-actions button:hover:not(:disabled){background:#fff7ed;border-color:#ff6b1a}
+.lb-cat{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin:12px 0 6px}
+.lb-palette-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lb-pal-btn{display:flex;align-items:center;gap:7px;text-align:left;border:1px solid #e3e8ef;background:#fff;border-radius:10px;padding:8px 9px;font-size:.78rem;font-weight:600;cursor:pointer;color:#1e293b}
+.lb-pal-btn:hover{border-color:#ff6b1a;background:#fff7ed}
+.lb-pal-btn span:first-child{font-size:1rem}
+.lb-canvas-wrap{background:#f1f5f9;border:1px solid #e3e8ef;border-radius:14px;padding:14px;overflow:auto}
+.lb-canvas-inner{background:#fff;border-radius:10px;overflow:hidden;margin:0 auto;box-shadow:0 2px 14px rgba(15,23,42,.08);transition:max-width .2s ease}
+.lb-device-desktop{max-width:100%}
+.lb-device-tablet{max-width:768px}
+.lb-device-mobile{max-width:390px}
+.lb-pv-ann{background:#0b1b33;color:#fff;text-align:center;font-size:.72rem;padding:6px 10px}
+.lb-pv-hdr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #e3e8ef}
+.lb-pv-sec{position:relative;border:2px solid transparent}
+.lb-pv-sec:hover{border-color:#cbd5e1}
+.lb-pv-sec.selected{border-color:#ff6b1a}
+.lb-pv-sec.lb-drop-before{border-top-color:#ff6b1a}
+.lb-pv-hidden{opacity:.45;border-style:dashed}
+.lb-pv-tag{position:absolute;top:6px;right:8px;z-index:2;background:rgba(11,27,51,.82);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.lb-rep-item{border:1px solid #e3e8ef;border-radius:10px;padding:8px 10px;margin:6px 0;background:#f8fafc}
+.lb-rep-head{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;font-weight:800;color:#64748b}
+.lb-rep-head button{border:1px solid #e3e8ef;background:#fff;border-radius:7px;width:24px;height:24px;cursor:pointer;color:#b91c1c}
+.lb-rep-check{display:flex;align-items:center;gap:8px;font-size:.82rem;margin-top:8px}
+.lb-check{display:flex;align-items:center;gap:8px;font-size:.84rem;margin-top:10px}
+#lbInspector label{display:block;font-size:.78rem;font-weight:700;color:#475569;margin-top:10px}
+#lbInspector input,#lbInspector select,#lbInspector textarea{width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #e3e8ef;border-radius:9px;padding:8px 10px;font-size:.84rem;background:#fff;color:#1e293b}
+#lbWidgetSearch{width:100%;box-sizing:border-box;border:1px solid #e3e8ef;border-radius:9px;padding:8px 10px;font-size:.84rem;margin-top:8px}

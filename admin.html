@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"></noscript>
+<meta name="robots" content="noindex,nofollow">
+<title>Merchant Admin — Freeternity</title>
+<style>
+:root{--ink:#071224;--brand:#ff6b1a;--accent:#12d18e;--bg:#fff8ee;--muted:#5b6b82;--line:#e9dfcf}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:100%;max-width:none;margin:0 auto;padding:24px clamp(16px,4vw,72px) 64px}
+h1{font-family:Fraunces,Georgia,serif;font-size:2rem}
+h2{font-family:Fraunces,Georgia,serif;margin:22px 0 10px}
+.sub{color:var(--muted);max-width:62ch}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;margin-top:16px}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{background:#9ca3af}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800;background:#fef3c7}
+.badge.sent{background:#d1fae5}.badge.shipped,.badge.confirmed{background:#dbeafe}.badge.packed{background:#fde68a}.badge.delivered{background:#ede9fe}.badge.cancelled{background:#fee2e2}
+.p1-box{border:1px solid #d9cbb3;background:#fffaf2;border-radius:16px;padding:16px;margin-top:16px}
+.p1-warn{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:8px 12px;font-size:.86rem;font-weight:700;margin-top:10px}
+.p1-preview-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.p1-thumb{width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid var(--line);flex-shrink:0}
+.p1-btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.p1-btn-row .btn{margin-top:0}
+.templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.tcard{border:3px solid var(--line);border-radius:16px;padding:14px;background:#fff;text-align:left;width:100%}
+.tcard[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 10px 24px #ff6b1a33}
+.tcard .swatches{display:flex;gap:6px;margin:8px 0}
+.tcard .sw{width:26px;height:26px;border-radius:8px;border:1px solid #0002}
+.tcard small{color:var(--muted)}
+.layer{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;margin:4px 4px 4px 0;font-size:.85rem}
+.mixgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.preview{border:2px dashed var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.preview .pv-hero{border-radius:12px;padding:22px;color:var(--ink)}
+.preview .pv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.preview .pv-card{background:#fff;border-radius:10px;padding:12px;font-size:.85rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:50;max-width:92vw;text-align:center}
+.toast[hidden]{display:none}
+.note{color:var(--muted);font-size:.88rem}
+[hidden]{display:none!important}
+/* Full-width responsive + interactive */
+#productList,#orderList,#ledgerList,#ledgerDetail,#platformTenants{overflow-x:auto}
+table{min-width:620px}
+.card{transition:box-shadow .25s}
+.card:focus-within{box-shadow:0 14px 34px rgba(7,18,36,.10)}
+.tcard{transition:transform .2s,box-shadow .2s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(7,18,36,.10)}
+.tabs[aria-label="Admin sections"]{position:sticky;top:10px;z-index:20;background:var(--bg);padding:10px 0}
+@media(max-width:900px){.templates{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}.mixgrid{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}}
+@media(max-width:560px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .tab{white-space:nowrap;flex:0 0 auto}
+  .card{padding:16px}
+  h1{font-size:1.6rem}
+  .preview .pv-grid{grid-template-columns:1fr 1fr}
+}
+/* Phase 3: responsive three-column merchant workspace */
+.ws-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 295px;gap:14px;align-items:start}
+.ws-left,.ws-right{display:flex;flex-direction:column;gap:12px}
+.ws-rail-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ws-rail-card h3{margin:0 0 8px;font-size:.95rem}
+.ws-mkt-row{border-top:1px solid var(--line);padding:8px 0;font-size:.82rem}
+.ws-mkt-row:first-of-type{border-top:0;padding-top:2px}
+.ws-queue-bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ws-qbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.ws-qbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ws-ai-log{max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.ws-ai-msg{padding:8px 10px;border-radius:10px;font-size:.82rem;white-space:pre-wrap;background:#f4efe6}
+.ws-ai-msg.me{background:var(--brand);color:#fff;align-self:flex-end}
+.ws-snap-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ws-forecast-bars{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ws-fbar{padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.8rem;min-width:110px}
+.ws-fbar.est{border-style:dashed;background:#fff7ed}
+@media(max-width:1180px){.ws-grid{grid-template-columns:1fr}}
+/* Accessible Publish Live confirmation modal (Freeternity Homepage palette) */
+.ft-pub-backdrop{position:fixed;inset:0;background:rgba(7,18,36,.62);backdrop-filter:blur(4px);z-index:130;display:flex;align-items:center;justify-content:center;padding:16px}
+.ft-pub-backdrop[hidden]{display:none!important}
+.ft-pub-modal{width:100%;max-width:480px;background:#fff;border:1px solid #d4c6b0;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(7,18,36,.24);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#071224}
+.ft-pub-head{background:#071224;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ft-pub-head h3{margin:0;font-family:Fraunces,Georgia,serif;font-size:1.22rem;color:#fff}
+.ft-pub-body{padding:18px 20px;background:#fff8ee;font-size:.93rem;line-height:1.55;color:#071224}
+.ft-pub-body p{margin:0}
+.ft-pub-note{margin-top:10px!important;padding:10px 12px;border-radius:12px;background:#fffbeb;border:1px solid #f6c85f;color:#8a5a00;font-size:.84rem;font-weight:700}
+.ft-pub-foot{padding:12px 20px;background:#fff;border-top:1px solid #e9dfcf;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.ft-pub-btn{min-height:44px;padding:9px 18px;border-radius:999px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;border:1.5px solid #d4c6b0;background:#fff;color:#071224}
+.ft-pub-btn:hover{background:#fff3e2;border-color:#071224}
+.ft-pub-btn.primary{background:linear-gradient(92deg,#c2410c,#9a3412 45%,#be185d);border-color:transparent;color:#fff;box-shadow:0 10px 20px rgba(194,65,12,.26)}
+.ft-pub-btn.primary:hover{filter:brightness(1.06)}
+.ft-pub-btn:focus-visible{outline:3px solid #ff6b1a;outline-offset:2px}
+.ft-pub-head .ft-pub-btn:focus-visible{outline-color:#12d18e}
+.ft-pub-x{min-height:36px;padding:5px 12px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);color:#fff;font-size:.82rem}
+.ft-pub-x:hover{background:rgba(255,255,255,.22);border-color:#fff}
+</style>
+  <link rel="stylesheet" href="/layout-builder.css?v=20261228c">
+  <link rel="stylesheet" href="/saleor-admin.css?v=20261228d">
+  <link rel="stylesheet" href="/media-gallery.css?v=20261228">
+</head>
+<body>
+<div class="wrap">
+  <div class="sl-auth-hero">
+    <a class="sl-auth-brand" href="/" aria-label="Freeternity.tech home">
+      <span class="sl-auth-mark" aria-hidden="true">F</span>
+      <span>freeternity<small>.tech</small></span>
+    </a>
+    <h1>Your store, built simply.</h1>
+    <p class="sub">No coding, no confusing menus. Add products from your phone, pick a ready look, accept UPI &amp; COD orders, and grow at your own pace.</p>
+  </div>
+
+  <!-- ============ AUTH ============ -->
+  <section id="authCard" class="card sl-auth-card">
+    <span class="sl-auth-kicker">Merchant Workspace</span>
+    <h2>Sign in to manage your store</h2>
+    <p class="sub">Use your email or 10-digit Indian mobile number (+91) for instant one-time code sign-in, Google, or password.</p>
+    <div class="sl-auth-actions">
+      <a class="btn sl-auth-primary" href="/auth?mode=signin">Sign in to my store →</a>
+      <a class="btn ghost sl-auth-secondary" href="/auth?mode=register">New here? Build My Free Store →</a>
+    </div>
+    <ul class="sl-auth-pills" aria-label="Platform highlights">
+      <li>✓ UPI &amp; COD ready</li>
+      <li>✓ Hindi &amp; English</li>
+      <li>✓ Zero coding</li>
+    </ul>
+    <p class="note sl-auth-legacy-row">
+      <button type="button" id="toggleLegacyAuthBtn" class="sl-legacy-link">Use legacy store-slug login instead</button>
+    </p>
+    <div id="legacyAuthWrap" hidden style="text-align:left;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+      <div class="tabs" role="tablist" aria-label="Sign in or create">
+        <button class="tab" id="tabLogin" role="tab" aria-selected="true" type="button">Sign in</button>
+        <button class="tab" id="tabCreate" role="tab" aria-selected="false" type="button">Create my store</button>
+      </div>
+      <form id="loginForm">
+        <div class="grid2">
+          <div><label for="liSlug">Store slug</label><input id="liSlug" required placeholder="my-kirana"></div>
+          <div><label for="liEmail">Email</label><input id="liEmail" type="email" required></div>
+        </div>
+        <label for="liPass">Password</label><input id="liPass" type="password" required>
+        <button class="btn" type="submit">Sign in</button>
+        <p class="note" style="margin-top:10px">Forgot password? <a href="#" id="forgotLink">Reset it by email</a> (uses the store slug + email above).</p>
+      </form>
+      <form id="createForm" hidden>
+        <label for="crName">Store name</label><input id="crName" required>
+        <div class="grid2">
+          <div><label for="crSlug">Store slug (your web address)</label><input id="crSlug" required placeholder="my-kirana"></div>
+          <div><label for="crEmail">Admin email</label><input id="crEmail" type="email" required></div>
+        </div>
+        <label for="crPass">Password (8+ characters)</label><input id="crPass" type="password" required minlength="8">
+        <button class="btn" type="submit">Create store — free</button>
+        <p class="note">Your storefront will be at <b>/store/&lt;slug&gt;</b>. You can change its theme any time below.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <section id="appCard" hidden>
+    <div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <b id="whoAmI"></b><span class="note" id="storeUrl"></span>
+      <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+        <a id="viewStore" class="btn ghost" style="margin-top:0;text-decoration:none" target="_blank" rel="noopener">View storefront ↗</a>
+        <button class="btn ghost" id="copyStoreBtn" style="margin-top:0" type="button">Copy storefront link</button>
+        <a class="btn ghost" href="/admin-v2" style="margin-top:0;text-decoration:none;border-color:#0b8f62;color:#065f46">New 3-Col Admin ✨</a>
+        <a class="btn ghost" href="/auth" style="margin-top:0;text-decoration:none">Security &amp; sessions</a>
+        <button class="btn ghost" id="logoutBtn" style="margin-top:0" type="button">Sign out</button>
+      </span>
+    </div>
+
+    <!-- Sales History & Forecast (actuals vs estimates) -->
+    <div class="card" id="forecastCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h2 style="margin:0;font-size:1.12rem">Sales History &amp; Forecast</h2>
+          <p class="note" id="fcMeta" style="margin:2px 0 0">Actual orders vs estimates (clearly separated).</p>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="ws-qbtn" id="fcWeeklyBtn" aria-pressed="true">Weekly</button>
+          <button type="button" class="ws-qbtn" id="fcMonthlyBtn" aria-pressed="false">Monthly</button>
+        </div>
+      </div>
+      <div id="fcBody" style="margin-top:8px"><p class="note">Loading sales data…</p></div>
+    </div>
+
+    <div class="ws-grid">
+      <!-- LEFT COLUMN: Quick status & truthful Marketplace Integrations -->
+      <aside class="ws-left" aria-label="Workspace widgets and marketplaces">
+        <div class="ws-rail-card">
+          <h3>Storefront Status</h3>
+          <div class="note" id="wsLeftStatus">Loading…</div>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+            <button type="button" class="ws-qbtn" data-jump-tab="xray">🩻 Business X-Ray</button>
+            <button type="button" class="ws-qbtn" data-jump-tab="widgets">🧩 Open Layout Builder</button>
+            <button type="button" class="ws-qbtn" data-jump-tab="studio">📊 Leads, BI &amp; AI</button>
+            <button type="button" class="ws-qbtn" data-jump-tab="products">📦 Inventory Keeper</button>
+            <button type="button" class="ws-qbtn" data-jump-tab="orders">🧾 Orders / OMS</button>
+          </div>
+        </div>
+        <div class="ws-rail-card">
+          <h3>Marketplaces</h3>
+          <p class="note" style="margin:0 0 6px;font-size:.78rem">Truthful status only — never marks a channel synced without live credentials.</p>
+          <div id="wsMarketplaces"><p class="note">Loading…</p></div>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: Existing tabs, Layout Builder, Snapshots, Inventory Keeper, OMS -->
+      <div class="ws-center">
+        <div class="ws-snap-bar">
+          <span class="badge sent" id="wsDraftState">Draft / Live ready</span>
+          <select id="wsSnapSelect" aria-label="Published storefront snapshots" style="max-width:240px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:.82rem">
+            <option value="">No snapshots yet</option>
+          </select>
+          <button type="button" class="ws-qbtn" id="wsSaveSnapBtn">Save snapshot</button>
+          <button type="button" class="ws-qbtn" id="wsRollbackBtn">Rollback to selected</button>
+        </div>
+
+        <div class="card" id="setupCard">
+      <h2 style="margin-top:0">Store Manager checklist</h2>
+      <p class="note" id="setupProgress"></p>
+      <ul id="setupList" style="margin:10px 0 0 18px"></ul>
+      <div id="setupTips" class="note" style="margin-top:10px"></div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button class="tab" data-tab="products" role="tab" aria-selected="true" type="button">Products</button>
+      <button class="tab" data-tab="gallery" role="tab" aria-selected="false" type="button">Media Gallery</button>
+      <button class="tab" data-tab="templates" role="tab" aria-selected="false" type="button">Theme mixer</button>
+      <button class="tab" data-tab="xray" role="tab" aria-selected="false" type="button">Business X-Ray</button>
+      <button class="tab" data-tab="widgets" role="tab" aria-selected="false" type="button">Layout Builder</button>
+      <button class="tab" data-tab="studio" role="tab" aria-selected="false" type="button">Leads, BI &amp; AI</button>
+      <button class="tab" data-tab="orders" role="tab" aria-selected="false" type="button">Orders &amp; SMS</button>
+      <button class="tab" data-tab="ledger" role="tab" aria-selected="false" type="button">Khata / Udhaar</button>
+      <button class="tab" data-tab="insights" role="tab" aria-selected="false" type="button">Insights &amp; offers</button>
+      <button class="tab" data-tab="growth" role="tab" aria-selected="false" type="button">Growth, AI &amp; APIs</button>
+      <button class="tab" data-tab="phase4" role="tab" aria-selected="false" type="button">GST, Wallet &amp; DPDP</button>
+    </div>
+
+    <!-- Products -->
+    <div class="card" data-pane="products">
+      <h2 style="margin-top:0">Add a product</h2>
+      <form id="productForm">
+        <div class="grid2">
+          <div><label for="pName">Name *</label><input id="pName" required></div>
+          <div><label for="pCat">Category</label><input id="pCat" placeholder="Snacks, Fashion…"></div>
+          <div><label for="pPrice">Price (₹) *</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
+          <div><label for="pStock">Stock</label><input id="pStock" type="number" min="0" value="10"></div>
+          <div><label for="pSku">SKU (optional)</label><input id="pSku"></div>
+          <div><label for="pAttrs">Attributes (optional)</label><input id="pAttrs" placeholder="Color: Red, Size: XL"></div>
+          <div>
+            <label for="pImg">Photo (optional — uploads to S3)</label>
+            <input id="pImg" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+            <div class="ftmg-prod-picker-wrap">
+              <div class="ftmg-prod-picker-row">
+                <button type="button" class="ftmg-inline-pick-btn" id="pChooseGalleryBtn" style="margin-top:0">🖼 Choose from Gallery</button>
+                <span class="note" style="font-size:.76rem">Reuse or upload WebP-compressed photos (saved as <code>attributes.image_url</code>).</span>
+              </div>
+              <input type="hidden" id="pGalleryUrl" value="">
+              <div class="ftmg-prod-preview" id="pGalleryPreview" hidden>
+                <img id="pGalleryPreviewImg" alt="Selected gallery photo preview">
+                <div class="ftmg-prod-preview-info">
+                  <strong id="pGalleryPreviewName"></strong>
+                  <span>Selected from Media Gallery — saved on Add / Save product</span>
+                </div>
+                <button type="button" class="ftmg-btn ftmg-btn-sm" id="pGalleryClearBtn">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <label for="pDesc">Description</label><textarea id="pDesc" rows="2"></textarea>
+        <button class="btn" type="submit" id="pSubmit">Add product</button>
+      </form>
+      <div class="p1-box" id="shopifyImportBox">
+        <h2 style="margin:0 0 4px;font-size:1.15rem">Import from Shopify URL <span class="badge sent" style="margin-left:6px">No API Key Needed</span></h2>
+        <p class="note">Paste any public Shopify store link (e.g. <b>https://brand.myshopify.com</b>) to preview its catalog and import selected products directly into your Freeternity store. SSRF-protected — never exposes internal hosts.</p>
+        <div class="grid2" style="margin-top:8px">
+          <div><label for="impUrl">Shopify store URL *</label><input id="impUrl" type="url" placeholder="https://your-old-store.myshopify.com"></div>
+          <div><label for="impMax">Max products to scan</label><select id="impMax"><option value="15">Up to 15</option><option value="30" selected>Up to 30</option><option value="60">Up to 60</option><option value="100">Up to 100</option></select></div>
+        </div>
+        <div class="p1-btn-row">
+          <button class="btn ghost" id="impPreviewBtn" type="button">Preview Catalog</button>
+          <button class="btn" id="impCommitBtn" type="button" hidden>Import Selected Products</button>
+        </div>
+        <div id="impWarn" class="p1-warn" hidden role="alert"></div>
+        <div id="impPreviewList" style="margin-top:10px"></div>
+        <p class="note" id="impResult" role="status" style="margin-top:8px;font-weight:700"></p>
+      </div>
+      <h2>Your products</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px">
+        <button type="button" class="btn ghost" id="invExportCsvBtn" style="margin-top:0">Export Inventory CSV ⬇</button>
+        <button type="button" class="btn ghost" id="invToggleCsvBtn" style="margin-top:0">Import Inventory CSV ⬆</button>
+      </div>
+      <div id="invCsvBox" class="p1-box" hidden style="margin-bottom:12px">
+        <p class="note" style="margin-top:0">Paste CSV with headers: <code>name,price_inr</code> (optional: <code>category,sku,stock,description</code>). Max 500 rows / 512 KB.</p>
+        <textarea id="invCsvText" rows="4" placeholder="name,category,sku,price_inr,stock&#10;Cotton Kurti,Apparel,KRT-01,899,25"></textarea>
+        <button type="button" class="btn" id="invCsvImportBtn">Validate &amp; Import CSV</button>
+        <div id="invCsvResult" class="note" style="margin-top:6px"></div>
+      </div>
+      <div id="productList"><p class="note">Loading…</p></div>
+      <div class="p1-box" style="margin-top:16px">
+        <h3 style="margin-top:0">Supplier Reorder Tracker</h3>
+        <form id="reorderForm" class="grid2">
+          <div><label for="roSupplier">Supplier *</label><input id="roSupplier" required placeholder="e.g. Surat Textiles Ltd"></div>
+          <div><label for="roSku">SKU</label><input id="roSku" placeholder="KRT-01"></div>
+          <div><label for="roQty">Qty *</label><input id="roQty" type="number" min="1" value="25" required></div>
+          <div><label for="roCost">Unit cost (₹)</label><input id="roCost" type="number" min="0" step="0.01" value="0"></div>
+          <div style="grid-column:1/-1"><button class="btn ghost" type="submit" style="margin-top:4px">Draft Reorder</button></div>
+        </form>
+        <div id="reorderList" style="margin-top:10px"><p class="note">Loading reorders…</p></div>
+      </div>
+      <div id="variantBox" hidden style="margin-top:16px;border:1px solid #e5ddd0;border-radius:16px;padding:16px">
+        <h3 id="variantTitle" style="margin-top:0">Variants</h3>
+        <p class="note">Sizes/packs/colours with their own price &amp; stock. When a product has variants, buyers pick one on the storefront and that price/stock applies.</p>
+        <form id="variantForm"><div class="grid2">
+          <div><label for="vName">Option name *</label><input id="vName" required placeholder="500g / Large / Maroon"></div>
+          <div><label for="vPrice">Price ₹ *</label><input id="vPrice" type="number" min="0" step="0.01" required></div>
+          <div><label for="vStock">Stock</label><input id="vStock" type="number" min="0" value="10"></div>
+          <div><label for="vSku">SKU (optional)</label><input id="vSku"></div>
+        </div><button class="btn" type="submit">Add variant</button></form>
+        <div id="variantList" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <!-- Media Gallery (S3-backed, media-gallery.js) -->
+    <div class="card" id="galleryPane" data-pane="gallery" hidden></div>
+
+    <!-- Templates -->
+    <div class="card" data-pane="templates" hidden>
+      <h2 style="margin-top:0">Mix your theme — pick up to 3 templates</h2>
+      <p class="note">Click templates to layer them (order matters: first = base). Then choose where each part comes from: palette from one, hero from another, product grid from a third.</p>
+      <div class="p1-box" id="logoCard">
+        <h3 style="margin-top:0">Store logo — top-left of your header</h3>
+        <p class="note">Best practice: a wide, transparent PNG — it appears at the <b>top-left</b> of your storefront header beside your store name, where buyers look first. JPEG/PNG/WebP/GIF, max 10 MB. Your store name stays as fallback if the logo fails to load.</p>
+        <div id="logoPreviewBox" style="margin-top:10px"></div>
+        <div class="p1-btn-row">
+          <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Store logo file" style="max-width:300px;padding:8px 10px">
+          <button class="btn" id="logoUploadBtn" type="button">Upload logo</button>
+          <button class="btn ghost" id="logoRemoveBtn" type="button" hidden>Remove logo</button>
+        </div>
+        <p class="note" id="logoState" role="status" style="margin-top:8px">Saved into your Layout Builder header draft — publish from Layout Builder to make it live.</p>
+      </div>
+      <div id="layerBar" style="margin-top:10px"></div>
+      <div class="templates" id="templateGrid"></div>
+      <h2>Remix the parts</h2>
+      <div class="mixgrid" id="mixControls"></div>
+      <div class="grid2">
+        <div><label for="ovBrand">Brand colour override</label><input id="ovBrand" type="color" value="#ff6b1a"></div>
+        <div><label for="ovAccent">Accent colour override</label><input id="ovAccent" type="color" value="#12d18e"></div>
+      </div>
+      <div class="preview" id="themePreview" aria-live="polite"></div>
+      <div class="p1-btn-row">
+        <button class="btn" id="saveThemeBtn" type="button">Save this theme to my store</button>
+        <button class="btn ghost" id="saveDraftBtn" type="button">Save as Draft</button>
+        <button class="btn ghost" id="previewDraftBtn" type="button">Preview Draft (1h link)</button>
+        <button class="btn ghost" id="publishDraftBtn" type="button">Publish Draft Live</button>
+      </div>
+      <p class="note" id="themeState"></p>
+      <div id="previewLinkBox" class="p1-box" hidden style="margin-top:10px;background:#ecfdf5;border-color:#6ee7b7">
+        <b>1-hour Draft Preview Link</b>
+        <p class="note" id="previewLinkMeta" style="margin:4px 0 8px"></p>
+        <div class="p1-btn-row" style="margin-top:0">
+          <a id="previewLinkHref" class="btn" target="_blank" rel="noopener" style="text-decoration:none">Open Draft Preview ↗</a>
+          <button class="btn ghost" id="copyPreviewLinkBtn" type="button">Copy Link</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business X-Ray: diagnostic only — its end seeds the Layout Builder draft -->
+    <div class="card" data-pane="xray" hidden>
+      <h2 style="margin-top:0">Business X-Ray</h2>
+      <p class="note">Run the 2-minute diagnostic below. This admin is the <b>only</b> storefront-making flow: when you unlock your report, tap <b>Draft my storefront from this X-Ray</b> and it lands as a reviewable draft in the <b>Layout Builder</b> tab next door — there is no separate store to create. Nothing goes live until you publish in Layout Builder.</p>
+      <iframe id="xrFrame" src="/xray?embed=admin" title="Business X-Ray" loading="lazy" style="width:100%;height:760px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:12px"></iframe>
+      <div class="p1-box" style="margin-top:12px">
+        <p class="note" id="xrStatus" role="status">Open this tab to check your X-Ray status.</p>
+        <div class="p1-btn-row">
+          <button class="btn ghost" id="xrRefreshBtn" type="button">Refresh X-Ray status</button>
+          <button class="btn" id="xrApplyBtn" type="button" disabled>Draft my storefront from this X-Ray →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout Builder (enhanced standalone, layout-builder.js) -->
+    <div class="card" data-pane="widgets" hidden>
+      <div class="lb-root">
+        <div class="lb-toolbar">
+          <div>
+            <b>Layout Builder</b>
+            <span class="note">Drag widgets onto the outline or canvas, reorder, then Save Draft or Publish Live.</span>
+            <span class="badge draft" id="lbStatus">Loading…</span>
+          </div>
+          <div class="lb-tools">
+            <div class="lb-device-switch" role="group" aria-label="Preview device">
+              <button type="button" id="lbDevDesktop" class="active">Desktop</button>
+              <button type="button" id="lbDevTablet">Tablet</button>
+              <button type="button" id="lbDevMobile">Mobile</button>
+            </div>
+            <label class="note"><input type="checkbox" id="lbShowHidden"> Show hidden</label>
+            <button type="button" class="btn ghost sm" id="lbFestiveBtn">Festive Mode</button>
+            <button type="button" class="btn ghost sm" id="lbRestoreEverydayBtn" hidden>Restore Everyday Look</button>
+            <button type="button" class="btn ghost sm" id="lbUndoBtn">Undo</button>
+            <button type="button" class="btn ghost sm" id="lbExportBtn">Export JSON</button>
+            <button type="button" class="btn ghost sm" id="lbImportBtn">Import</button>
+            <input type="file" id="lbImportFile" accept="application/json,.json" hidden>
+            <button type="button" class="btn ghost sm" id="lbResetBtn">Reset</button>
+            <button type="button" class="btn ghost sm" id="lbSaveDraftBtn">Save Draft</button>
+            <button type="button" class="btn sm" id="lbPublishBtn">Publish Live</button>
+          </div>
+        </div>
+        <div class="lb-presets">
+          <span class="note"><b>Presets:</b></span><span id="lbPresetRow"></span>
+          <span class="note">Replaces current sections — Save/Publish to apply.</span>
+        </div>
+        <div class="lb-grid">
+          <div class="lb-col">
+            <h3>Page Outline <small class="note">(drag ⠿ to reorder)</small></h3>
+            <div class="lb-outline" id="lbOutline"></div>
+            <h3 style="margin-top:16px">Add Widget (<span id="lbWidgetCount">28</span>)</h3>
+            <input id="lbWidgetSearch" placeholder="Search widgets…" aria-label="Search widgets">
+            <div id="lbPalette"></div>
+          </div>
+          <div class="lb-canvas-wrap">
+            <div class="lb-canvas-inner lb-device-desktop" id="lbCanvasInner"></div>
+          </div>
+          <div class="lb-col" id="lbInspector">
+            <p class="note">Select Header or any widget to customize its text, alignment, or settings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Studio: Leads, BI & Analytics Integrations, AI Store Manager Copilot -->
+    <div class="card" data-pane="studio" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h2 style="margin:0">Storefront Studio — Leads, BI &amp; AI Copilot</h2>
+          <p class="note" style="margin:4px 0 0">Live data from your published Layout Builder widgets, analytics integrations, and AI Store Manager.</p>
+        </div>
+        <button class="btn ghost" id="stRefreshBtn" type="button">Refresh</button>
+      </div>
+      <div id="stOverview" class="p1-box" style="margin-top:12px"><p class="note">Loading studio overview…</p></div>
+
+      <h3 style="margin-top:20px">Storefront Leads &amp; Newsletter Subscribers</h3>
+      <p class="note">Submissions from your Email signup &amp; Contact form widgets appear here in real time.</p>
+      <div id="stLeadsList"><p class="note">Loading…</p></div>
+
+      <hr style="margin:22px 0;border:0;border-top:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h3 style="margin:0">BI &amp; Analytics Integrations</h3>
+          <p class="note" style="margin:4px 0 0">Connect GA4, GTM, Meta Pixel, Microsoft Clarity, or WhatsApp Business handoff. Enabled tags auto-inject onto your live storefront.</p>
+        </div>
+        <a class="btn ghost" href="/api/me/studio/integrations/feed.json" target="_blank" rel="noopener" style="text-decoration:none;margin-top:0">BI JSON Feed ↗</a>
+      </div>
+      <div id="stIntGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px"><p class="note">Loading…</p></div>
+
+      <hr style="margin:22px 0;border:0;border-top:1px solid var(--line)">
+      <h3 style="margin:0">AI Store Manager Copilot</h3>
+      <p class="note" style="margin:4px 0 10px">Ask grounded questions about your store catalog, orders, low stock, or draft promotional copy.</p>
+      <form id="stAiForm" style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="stAiInput" placeholder="e.g. Which products are low on stock? Draft a festive WhatsApp offer." style="flex:1;min-width:220px" required>
+        <button class="btn" type="submit" style="margin-top:0">Ask AI Copilot</button>
+      </form>
+      <div id="stAiLog" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <!-- Orders -->
+    <div class="card" data-pane="orders" hidden>
+      <h2 style="margin-top:0">Orders &amp; OMS Queues</h2>
+      <p class="note">Customers with a mobile number get an SMS when they order and at every status change below (Amazon SNS).</p>
+      <div class="ws-queue-bar" id="omsQueueBar" role="group" aria-label="Order queues">
+        <button type="button" class="ws-qbtn" data-oms-q="all" aria-pressed="true">All (0)</button>
+        <button type="button" class="ws-qbtn" data-oms-q="new" aria-pressed="false">New (0)</button>
+        <button type="button" class="ws-qbtn" data-oms-q="pending" aria-pressed="false">Pending (0)</button>
+        <button type="button" class="ws-qbtn" data-oms-q="fulfilled" aria-pressed="false">Fulfilled (0)</button>
+        <button type="button" class="ws-qbtn" data-oms-q="cancelled" aria-pressed="false">Cancelled (0)</button>
+      </div>
+      <div id="orderList"><p class="note">Loading…</p></div>
+    </div>
+
+    <!-- Khata -->
+    <div class="card" data-pane="ledger" hidden>
+      <h2 style="margin-top:0">Khata — customer udhaar</h2>
+      <p class="note">Orders paid later (<b>udhaar</b>) are automatically noted as credit here against the customer's mobile number. Record a payment when they pay you back — in cash, UPI, or kind.</p>
+      <div id="ledgerList"><p class="note">Loading…</p></div>
+      <div id="ledgerDetail" style="margin-top:14px"></div>
+    </div>
+
+    <!-- Insights: analytics, coupons, charges, reports -->
+    <div class="card" data-pane="insights" hidden>
+      <div id="platformBox" hidden>
+        <h2 style="margin-top:0">Platform (super-admin)</h2>
+        <p class="note" id="platformStats"></p>
+        <div id="platformTenants"></div>
+          <h3 style="margin-top:16px">Platform settlements</h3>
+          <p class="note">Razorpay settles into the platform account first. <b>Estimated gateway fee — confirm against Razorpay settlement report</b> before recording payouts.</p>
+          <div id="platformSettlements"></div>
+          <div id="payoutModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:center;justify-content:center">
+            <div class="card" style="max-width:520px;width:92%">
+              <h3>Record payout</h3>
+              <form id="payoutForm">
+                <p class="note" id="payoutFor"></p>
+                <div class="grid2">
+                  <div><label for="poAmount">Amount (₹)</label><input id="poAmount" type="number" min="0.01" step="0.01" required></div>
+                  <div><label for="poUtr">Reference / UTR</label><input id="poUtr" placeholder="Bank/UPI UTR"></div>
+                </div>
+                <label style="display:block;margin:8px 0"><input type="checkbox" id="poOverride"> Override balance-due check (already reconciled against the Razorpay report)</label>
+                <button class="btn" type="submit">Record payout</button>
+                <button class="btn ghost" type="button" id="payoutCancel">Cancel</button>
+              </form>
+            </div>
+          </div>
+        <hr>
+      </div>
+      <h2 style="margin-top:0">Insights</h2>
+      <p class="note">Cancelled orders are excluded. Revenue is order value (cash/UPI is collected on delivery for now).</p>
+      <div class="grid2">
+        <div><label for="anRange">Period</label><select id="anRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+      </div>
+      <div id="anCards" class="grid2" style="margin-top:10px"></div>
+      <h3>Revenue by day</h3>
+      <div id="anDaily" style="display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid #ccc" role="img" aria-label="Daily revenue bars"></div>
+      <div class="grid2" style="margin-top:14px">
+        <div><h3 style="margin-top:0">Top products</h3><div id="anTop"><p class="note">Loading…</p></div></div>
+        <div><h3 style="margin-top:0">Low stock (5 or fewer)</h3><div id="anLow"><p class="note">Loading…</p></div></div>
+      </div>
+      <p style="margin-top:14px"><a class="btn ghost" href="/api/me/reports/sales.csv" style="text-decoration:none">⬇ Sales CSV</a>
+      <a class="btn ghost" href="/api/me/reports/products.csv" style="text-decoration:none">⬇ Products CSV</a></p>
+      <h2>Coupons</h2>
+      <p class="note">Customers type the code at checkout on your storefront. Percent = % off the product total; flat = ₹ off. A code can expire or have a maximum number of uses.</p>
+      <form id="couponForm"><div class="grid2">
+        <div><label for="cpCode">Code *</label><input id="cpCode" required placeholder="DIWALI10" style="text-transform:uppercase"></div>
+        <div><label for="cpKind">Type</label><select id="cpKind"><option value="percent">% off</option><option value="flat">₹ off (flat)</option></select></div>
+        <div><label for="cpValue">Value *</label><input id="cpValue" type="number" min="1" step="1" required></div>
+        <div><label for="cpMin">Minimum order ₹ (optional)</label><input id="cpMin" type="number" min="0" step="1" value="0"></div>
+        <div><label for="cpLimit">Max uses (optional)</label><input id="cpLimit" type="number" min="1" step="1" placeholder="Unlimited"></div>
+        <div><label for="cpExpires">Expires (optional)</label><input id="cpExpires" type="date"></div>
+      </div><button class="btn" type="submit">Create coupon</button></form>
+      <div id="couponList" style="margin-top:12px"><p class="note">Loading…</p></div>
+      <h2>Delivery charges &amp; tax</h2>
+      <p class="note">Applied automatically at checkout, computed on the server. Tax % applies to the discounted product total.</p>
+      <form id="settingsForm"><div class="grid2">
+        <div><label for="stDelivery">Delivery charge ₹</label><input id="stDelivery" type="number" min="0" step="1" value="0"></div>
+        <div><label for="stFreeAbove">Free delivery above ₹ (blank = never free)</label><input id="stFreeAbove" type="number" min="0" step="1" placeholder="e.g. 999"></div>
+        <div><label for="stTax">Tax % (e.g. 5 for GST 5%)</label><input id="stTax" type="number" min="0" max="30" step="0.01" value="0"></div>
+        <div><label for="stAutoPct">Auto discount % (0 = off, applies without a coupon)</label><input id="stAutoPct" type="number" min="0" max="90" step="0.01" value="0"></div>
+        <div><label for="stAutoMin">Auto discount min. order ₹ (0 = always)</label><input id="stAutoMin" type="number" min="0" step="1" value="0"></div>
+      </div><button class="btn" type="submit">Save charges &amp; tax</button></form>
+      <h2>Pickup locations</h2>
+      <p class="note">Customers can choose pickup at checkout instead of delivery (no delivery charge). Add your shop/warehouse addresses here.</p>
+      <form id="pickupForm"><div class="grid2">
+        <div><label for="pkName">Name *</label><input id="pkName" required placeholder="Main shop — Jaipur"></div>
+        <div><label for="pkAddr">Address</label><input id="pkAddr" placeholder="Full address"></div>
+      </div><button class="btn" type="submit">Add pickup location</button></form>
+      <div id="pickupList" style="margin-top:10px"><p class="note">Loading…</p></div>
+      <h2>Custom domain</h2>
+      <p class="note">Run your store on your own domain (e.g. <b>shop.mystore.com</b>) instead of /store/&lt;slug&gt;. Point its <b>A record</b> (or CNAME) to <b id="dmIp">this server</b>, save it here, then tap Verify — only your store serves on that domain, and no other store can claim it. After verification, your storefront answers on the domain over HTTP immediately; the platform then issues its free HTTPS certificate (one-time nginx + certificate step, see README “Custom domains”).</p>
+      <form id="domainForm"><div class="grid2">
+        <div><label for="dmDomain">Domain (e.g. shop.mystore.com)</label><input id="dmDomain" placeholder="shop.mystore.com"></div>
+      </div>
+      <button class="btn" type="submit">Save domain</button>
+      <button class="btn ghost" type="button" id="dmVerify">Verify DNS</button>
+      <p class="note" id="domainStatus" style="margin-top:8px"></p></form>
+      <h2>Online payments (Razorpay)</h2>
+      <p class="note">Use <b>your own</b> Razorpay account: payments then settle directly to you, and refunds run from your account. Keys are stored in AWS Secrets Manager — the secret is never shown again after saving. Leave blank to use Freeternity's platform keys (only if the platform enabled them).</p>
+      <form id="gatewayForm"><div class="grid2">
+        <div><label for="gwKeyId">Key ID</label><input id="gwKeyId" placeholder="rzp_live_…" autocomplete="off"></div>
+        <div><label for="gwKeySecret">Key secret</label><input type="password" id="gwKeySecret" autocomplete="new-password" placeholder="Enter to save / rotate"></div>
+        <div><label for="gwWebhook">Webhook secret (optional)</label><input type="password" id="gwWebhook" autocomplete="new-password" placeholder="Same secret as in Razorpay webhook settings"></div>
+      </div>
+      <button class="btn" type="submit">Save payment keys</button>
+      <button class="btn ghost" type="button" id="gwDelete">Remove my keys</button>
+      <p class="note" id="gatewayStatus" style="margin-top:8px"></p></form>
+    </div>
+
+    <!-- Growth, AI & APIs (Phases 2 & 3) -->
+    <div class="card" data-pane="growth" hidden>
+      <h2 style="margin-top:0">WhatsApp Draft Orders</h2>
+      <p class="note">Quote a buyer over WhatsApp/phone using real catalog prices, send a pre-filled confirmation link, and convert straight into a live COD, UPI, or Udhaar (Khata) order.</p>
+      <form id="draftForm"><div class="grid2">
+        <div><label for="drName">Customer name *</label><input id="drName" required placeholder="Kavita Sharma"></div>
+        <div><label for="drPhone">WhatsApp / mobile (10 digits) *</label><input id="drPhone" required placeholder="9876543210"></div>
+        <div><label for="drProd">Product *</label><select id="drProd"></select></div>
+        <div><label for="drQty">Quantity *</label><input id="drQty" type="number" min="1" value="1" required></div>
+        <div><label for="drDisc">Discount ₹ (optional)</label><input id="drDisc" type="number" min="0" step="1" value="0"></div>
+        <div><label for="drAddr">Delivery address (optional)</label><input id="drAddr" placeholder="Area, city"></div>
+      </div><button class="btn" type="submit">Create WhatsApp Draft</button></form>
+      <div id="draftList" style="margin-top:12px"><p class="note">Open tab to load…</p></div>
+
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--line)">
+      <h2>Automated Follow-Ups (PostgreSQL Delayed Engine)</h2>
+      <p class="note">Zero Redis overhead — delayed runs survive restarts. Enable proven Indian SME playbooks with one click:</p>
+      <div class="p1-btn-row">
+        <button class="btn ghost" type="button" data-auto-preset="cod_confirm_check">+ COD Confirmation Check (10m)</button>
+        <button class="btn ghost" type="button" data-auto-preset="repeat_nudge_30d">+ 30-Day Repeat Nudge</button>
+        <button class="btn ghost" type="button" data-auto-preset="khata_reminder_7d">+ 7-Day Khata Reminder</button>
+      </div>
+      <div id="autoList" style="margin-top:12px"></div>
+
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--line)">
+      <h2>AI Copy Assistant <span class="badge sent" style="margin-left:6px">Suggest-Never-Write</span></h2>
+      <p class="note">Generates unsaved drafts in English, Hindi, or Hinglish and logs every generation for accept/reject audit — never silently overwrites live products.</p>
+      <form id="aiRunForm"><div class="grid2">
+        <div><label for="aiCap">Capability</label><select id="aiCap">
+          <option value="whatsapp.promo_copy">WhatsApp Broadcast Copy</option>
+          <option value="product.description">Product Description</option>
+          <option value="product.seo">SEO Meta Title &amp; Description</option>
+          <option value="product.image_alt">Image Alt Text</option>
+        </select></div>
+        <div><label for="aiLang">Language</label><select id="aiLang">
+          <option value="hinglish">Hinglish</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select></div>
+        <div><label for="aiProd">Product (optional)</label><select id="aiProd"></select></div>
+      </div><button class="btn" type="submit">Generate Suggestion</button></form>
+      <div id="aiOutBox" class="p1-box" hidden></div>
+
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--line)">
+      <h2>Scoped API Tokens &amp; Draft-First MCP Bridge</h2>
+      <p class="note">Issue least-privilege <code>sk_ft_…</code> tokens (shown once, stored as SHA-256 hash) for ERPs or Claude/Cursor MCP via <code>/api/integrations/mcp/tools</code> and <code>/api/integrations/mcp/call</code>.</p>
+      <form id="tokForm"><div class="grid2">
+        <div><label for="tokName">Token label *</label><input id="tokName" required placeholder="AI Assistant / ERP Sync"></div>
+        <div><label for="tokScopes">Scopes (comma-separated)</label><input id="tokScopes" value="read_products,read_orders,read_analytics,write_products"></div>
+      </div><button class="btn" type="submit">Create API Token</button></form>
+      <div id="tokOnceBox" class="p1-box" hidden style="background:#ecfdf5;border-color:#6ee7b7"></div>
+      <div id="tokList" style="margin-top:10px"></div>
+
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--line)">
+      <h2>Standard Webhooks + Circuit Breaker</h2>
+      <p class="note">HMAC-SHA256 signed (<code>webhook-signature: v1,…</code>), SSRF-guarded, with Closed/Open/Half-Open circuit breaking protecting worker throughput.</p>
+      <form id="whForm"><div class="grid2">
+        <div><label for="whUrl">HTTPS Endpoint URL *</label><input id="whUrl" type="url" required placeholder="https://hooks.yourapp.com/freeternity"></div>
+        <div><label for="whTopics">Topics (comma-separated)</label><input id="whTopics" value="order.status_changed,order.cancelled"></div>
+      </div><button class="btn" type="submit">Register Webhook</button></form>
+      <div id="whList" style="margin-top:10px"></div>
+    </div>
+
+    <!-- Compliance, Indian GST, Gift Cards & Loyalty (Phase 4) -->
+    <div class="card" data-pane="phase4" hidden>
+      <h2 style="margin-top:0">Store Name &amp; Contact</h2>
+      <p class="note">This is the business name shown in your storefront header, browser tab, checkout, and order notifications.</p>
+      <form id="storeProfileForm"><div class="grid2">
+        <div><label for="spName">Store Name *</label><input id="spName" required minlength="2" maxlength="80" placeholder="e.g. Axis Veda"></div>
+        <div><label for="spPhone">Business Mobile (optional)</label><input id="spPhone" maxlength="40" placeholder="+91 9876543210"></div>
+      </div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="submit" style="margin-top:0">Save Store Name</button><span id="spResult" class="note" role="status" aria-live="polite"></span></div></form>
+
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--line)">
+      <h2>Indian GST Tax Invoices</h2>
+      <p class="note">Sequential Financial Year numbering (e.g. <code>FT/26-27/0001</code>), automatic intra-state <b>CGST+SGST</b> vs. inter-state <b>IGST</b> split, composition scheme support, and printable PDF-ready tax invoices. Issue directly from the <b>Orders &amp; SMS</b> tab too.</p>
+      <form id="gstSettingsForm"><div class="grid2">
+        <div><label for="gstLegal">Legal Business Name</label><input id="gstLegal" placeholder="Your Store Pvt Ltd"></div>
+        <div><label for="gstin">GSTIN (15 chars, optional)</label><input id="gstin" maxlength="15" placeholder="27ABCDE1234F1Z5" style="text-transform:uppercase"></div>
+        <div><label for="gstState">Seller State</label><select id="gstState"></select></div>
+        <div><label for="gstPrefix">Invoice Prefix</label><input id="gstPrefix" maxlength="12" value="FT"></div>
+        <div><label for="gstRate">Default GST %</label><select id="gstRate">
+          <option value="0">0%</option><option value="500" selected>5%</option><option value="1200">12%</option><option value="1800">18%</option><option value="2800">28%</option>
+        </select></div>
+        <div><label for="gstHsn">Default HSN / SAC</label><input id="gstHsn" value="9983"></div>
+        <div style="grid-column:1/-1"><label for="gstAddr">Registered Trade Address</label><input id="gstAddr" placeholder="Street, City, PIN"></div>
+        <div style="grid-column:1/-1"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="gstComp" style="width:auto;margin:0"> Composition scheme (Bill of Supply — no tax collected)</label></div>
+      </div><button class="btn" type="submit">Save GST Settings</button></form>
+      <div id="gstInvoiceList" style="margin-top:12px"><p class="note">Open tab to load invoices…</p></div>
+
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--line)">
+      <h2>Gift Cards / Store Credit</h2>
+      <p class="note">Codes are stored as SHA-256 hashes (shown <b>once</b> on issue) with an append-only transaction ledger and zero-PII public balance checks.</p>
+      <form id="gcForm"><div class="grid2">
+        <div><label for="gcAmt">Amount (₹) *</label><input id="gcAmt" type="number" min="1" step="1" required placeholder="500"></div>
+        <div><label for="gcName">Recipient Name</label><input id="gcName" placeholder="Priya"></div>
+        <div><label for="gcPhone">Recipient Mobile</label><input id="gcPhone" placeholder="9876543210"></div>
+        <div><label for="gcNote">Note</label><input id="gcNote" placeholder="Diwali gift voucher"></div>
+      </div><button class="btn" type="submit">Issue Gift Card</button></form>
+      <div id="gcOnceBox" class="p1-box" hidden style="background:#ecfdf5;border-color:#6ee7b7"></div>
+      <div id="gcList" style="margin-top:10px"></div>
+
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--line)">
+      <h2>Loyalty Points Wallet</h2>
+      <p class="note">Reward repeat buyers with points instead of margin-killing weekly discounts.</p>
+      <form id="lyCfgForm"><div class="grid2">
+        <div style="grid-column:1/-1"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lyEnabled" style="width:auto;margin:0"> Enable Loyalty Points Program</label></div>
+        <div><label for="lyEarn">Points earned per ₹100</label><input id="lyEarn" type="number" min="1" max="100" value="5"></div>
+        <div><label for="lyVal">Value per point (₹)</label><input id="lyVal" type="number" min="0.1" step="0.1" value="1"></div>
+        <div><label for="lyMin">Min points to redeem</label><input id="lyMin" type="number" min="1" value="50"></div>
+        <div><label for="lyMaxPct">Max % of order payable via points</label><input id="lyMaxPct" type="number" min="5" max="100" value="25"></div>
+      </div><button class="btn" type="submit">Save Loyalty Rules</button></form>
+      <div class="p1-box" style="margin-top:12px">
+        <b>Quick Earn / Redeem at Counter</b>
+        <div class="grid2" style="margin-top:6px">
+          <div><label for="lyPhone">Customer Mobile</label><input id="lyPhone" placeholder="9876543210"></div>
+          <div><label for="lyOrderAmt">Order Value (₹)</label><input id="lyOrderAmt" type="number" min="1" step="1" placeholder="1000"></div>
+          <div><label for="lyPts">Points to Redeem (optional)</label><input id="lyPts" type="number" min="1" placeholder="50"></div>
+        </div>
+        <div class="p1-btn-row">
+          <button class="btn ghost" type="button" id="lyEarnBtn">+ Award Points</button>
+          <button class="btn ghost" type="button" id="lyRedeemBtn">− Redeem Points</button>
+        </div>
+      </div>
+      <div id="lyWalletList" style="margin-top:10px"></div>
+
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--line)">
+      <h2>DPDP Act 2023 Customer Privacy &amp; Erasure</h2>
+      <p class="note">Look up, export, or anonymize a buyer's personal data. Blocks erasure automatically when open orders or unpaid Khata balances exist; preserves tax-mandatory invoice numbers &amp; totals.</p>
+      <form id="dpdpForm"><div class="grid2">
+        <div><label for="dpPhone">Customer Mobile</label><input id="dpPhone" placeholder="9876543210"></div>
+        <div><label for="dpEmail">Customer Email</label><input id="dpEmail" type="email" placeholder="buyer@example.com"></div>
+      </div><div class="p1-btn-row">
+        <button class="btn ghost" type="button" id="dpLookupBtn">Check Status</button>
+        <button class="btn ghost" type="button" id="dpExportBtn">Export JSON</button>
+        <button class="btn" type="button" id="dpEraseBtn" style="background:#b91c1c">Erase &amp; Anonymize PII</button>
+      </div></form>
+      <div id="dpdpResult" class="p1-box" hidden style="margin-top:10px"></div>
+      <div id="dpdpPolicy" style="margin-top:10px"></div>
+    </div>
+      </div><!-- /.ws-center -->
+
+      <!-- RIGHT COLUMN: Context inspector + docked Your AI Manager -->
+      <aside class="ws-right" aria-label="Inspector and AI Manager">
+        <div class="ws-rail-card">
+          <h3>Context Inspector</h3>
+          <div id="wsInspector" class="note">Select a tab to inspect live store context, snapshots, and readiness.</div>
+        </div>
+        <div class="ws-rail-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <h3 style="margin:0">Your AI Manager</h3>
+            <span class="badge sent" id="wsAiLang">EN</span>
+          </div>
+          <p class="note" style="margin:4px 0 6px;font-size:.78rem">Grounded in onboarding context. Proposals require explicit approval before high-impact changes.</p>
+          <div class="ws-ai-log" id="wsAiLog" aria-live="polite"></div>
+          <form id="wsAiForm" style="display:flex;gap:6px">
+            <input id="wsAiInput" placeholder="Ask about stock, orders, or offers…" required style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:.84rem">
+            <button type="submit" class="btn" style="margin-top:0;padding:8px 12px;font-size:.84rem">Ask</button>
+          </form>
+          <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="ws-qbtn" id="aiScaffoldBtn" style="padding:4px 9px;font-size:.74rem">Draft from blueprint</button>
+            <button type="button" class="ws-qbtn" id="aiGstPropBtn" style="padding:4px 9px;font-size:.74rem">GST reconcile proposal</button>
+          </div>
+          <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:.84rem">Pending Approvals</strong>
+              <button type="button" class="ws-qbtn" id="refreshApprovalsBtn" style="padding:2px 8px;font-size:.72rem">Refresh</button>
+            </div>
+            <div id="wsApprovalsList" style="margin-top:6px;display:flex;flex-direction:column;gap:8px"><p class="note" style="font-size:.78rem">No pending approvals.</p></div>
+          </div>
+        </div>
+        <div class="ws-rail-card">
+          <h3>GST Wallet Estimate</h3>
+          <div id="wsGstSummary" class="note" style="font-size:.8rem">Loading estimate…</div>
+        </div>
+      </aside>
+    </div><!-- /.ws-grid -->
+  </section>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const api = p => "/api" + p;
+let me = null, catalog = [], selected = [], products = [], orders = [], editingId = null;
+// Migrate away from legacy localStorage token storage immediately.
+try { localStorage.removeItem("freeternity_token"); } catch(_){}
+function readCookie(name){
+  const m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"));
+  return m ? decodeURIComponent(m[1]) : "";
+}
+const SECTIONS = ["header","hero","grid","card","banner","footer"];
+const GROUPS = ["palette","font","shape"];
+const NEXT = {new:["confirmed","cancelled"], confirmed:["packed","shipped","cancelled"], packed:["shipped","cancelled"], shipped:["delivered"], delivered:[], cancelled:[]};
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(t._h); t._h=setTimeout(()=>t.hidden=true,3400); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function inr(c){ return "₹"+(c/100).toLocaleString("en-IN",{minimumFractionDigits:2}); }
+const slugify=v=>String(v||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+/,"").slice(0,60).replace(/-+$/g,"");
+const slugifyLive=v=>String(v||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+/,"").slice(0,60);
+let _refreshing=null;
+async function refreshSession(){
+  if(!_refreshing) _refreshing=(async()=>{
+    const csrf = readCookie("ft_csrf");
+    const r=await fetch(api("/auth/refresh"),{method:"POST",credentials:"same-origin",
+      headers:{"Content-Type":"application/json", ...(csrf?{"X-CSRF-Token":csrf}:{})}});
+    if(!r.ok) throw new Error("session expired");
+    return true;
+  })().finally(()=>{_refreshing=null;});
+  return _refreshing;
+}
+async function call(path, opts={}, _retry=true){
+  const method = (opts.method || "GET").toUpperCase();
+  const csrf = ["POST","PUT","PATCH","DELETE"].includes(method) ? readCookie("ft_csrf") : "";
+  const r = await fetch(api(path), {...opts, method, credentials:"same-origin",
+    headers:{"Content-Type":"application/json", ...(csrf?{"X-CSRF-Token":csrf}:{}), ...(opts.headers||{})}});
+  if (r.status===401 && _retry && !path.startsWith("/auth/")){
+    try{ await refreshSession(); return call(path, opts, false); }catch(_){ /* fall through with the original 401 */ }
+  }
+  const data = await r.json().catch(()=>({}));
+  if (!r.ok){
+    const detailObj = data && typeof data.detail === "object" && data.detail !== null ? data.detail : null;
+    const msg = typeof data.detail === "string" ? data.detail
+      : (detailObj && typeof detailObj.detail === "string" ? detailObj.detail
+        : (typeof data.message === "string" ? data.message : ("Request failed ("+r.status+")")));
+    const err = new Error(msg);
+    err.status = r.status;
+    err.code = (data && data.code) || (detailObj && detailObj.code) || null;
+    err.data = detailObj ? { ...detailObj, ...data } : (data || {});
+    throw err;
+  }
+  return data;
+}
+
+/* ---------- auth ---------- */
+const _toggleLegacy = $("#toggleLegacyAuthBtn");
+if (_toggleLegacy) _toggleLegacy.onclick = () => {
+  const wrap = $("#legacyAuthWrap");
+  wrap.hidden = !wrap.hidden;
+};
+$("#tabLogin").onclick = ()=>{ $("#loginForm").hidden=false; $("#createForm").hidden=true;
+  $("#tabLogin").setAttribute("aria-selected","true"); $("#tabCreate").setAttribute("aria-selected","false"); };
+$("#tabCreate").onclick = ()=>{ $("#loginForm").hidden=true; $("#createForm").hidden=false;
+  $("#tabCreate").setAttribute("aria-selected","true"); $("#tabLogin").setAttribute("aria-selected","false"); };
+function afterAuth(){
+  boot().catch(e=>toast(e.message));
+}
+$("#loginForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  try{ afterAuth(await call("/auth/login",{method:"POST",body:JSON.stringify({
+    tenant_slug:slugify($("#liSlug").value.trim())||$("#liSlug").value.trim(), email:$("#liEmail").value.trim(), password:$("#liPass").value})})); }
+  catch(err){ toast(err.message); }
+});
+$("#forgotLink").onclick = async e=>{
+  e.preventDefault();
+  const slug=slugify($("#liSlug").value.trim())||$("#liSlug").value.trim(), email=$("#liEmail").value.trim();
+  if(!slug||!email){ toast("Enter your store slug and email above first, then tap reset."); return; }
+  try{ await call("/auth/forgot-password",{method:"POST",body:JSON.stringify({tenant_slug:slug,email})});
+    toast("If that account exists, a password-reset email is on its way."); }
+  catch(err){ toast(err.message); }
+};
+$("#crSlug").addEventListener("input",e=>{e.target.value=slugifyLive(e.target.value);});
+$("#createForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  try{ afterAuth(await call("/tenants",{method:"POST",body:JSON.stringify({
+    name:$("#crName").value.trim(), slug:(slugify($("#crSlug").value)||slugify($("#crName").value)||"my-store"),
+    admin_email:$("#crEmail").value.trim(), admin_password:$("#crPass").value})})); }
+  catch(err){ toast(err.message); }
+});
+$("#logoutBtn").onclick = async ()=>{ try{ await call("/auth/logout",{method:"POST"}); }catch(_){} try{ localStorage.removeItem("freeternity_token"); }catch(_){} location.href="/auth"; };
+
+async function loadPickups(){
+  const rows=await call("/pickup-locations");
+  $("#pickupList").innerHTML=rows.length?rows.map(l=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid #e5ddd0;border-radius:12px;padding:8px 12px;margin:6px 0;flex-wrap:wrap"><b>${esc(l.name)}</b><span class="note">${esc(l.address||"")}${l.is_active?"":" · hidden"}</span><span style="margin-left:auto"><button class="btn ghost" style="margin-top:0;padding:6px 12px" data-pk-del="${l.id}">${l.is_active?"Hide":"Show"}</button></span></div>`).join(""):`<p class="note">No pickup locations yet — add your shop address above.</p>`;
+  $("#pickupList").querySelectorAll("[data-pk-del]").forEach(b=>b.onclick=async()=>{
+    const cur=rows.find(x=>x.id===b.dataset.pkDel);
+    try{ await call(`/pickup-locations/${b.dataset.pkDel}`,{method:"PATCH",body:JSON.stringify({is_active:!cur.is_active})}); loadPickups().catch(()=>{}); }catch(e){toast(e.message)}
+  });
+}
+$("#pickupForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  try{ await call("/pickup-locations",{method:"POST",body:JSON.stringify({name:$("#pkName").value.trim(),address:$("#pkAddr").value.trim()})});
+    e.target.reset(); toast("Pickup location added"); loadPickups().catch(()=>{}); }catch(err){toast(err.message)}
+});
+
+async function loadInsights(){
+  if (me && me.is_super_admin){
+    $("#platformBox").hidden=false;
+    const st=await call("/platform/stats");
+    $("#platformStats").textContent=`${st.tenants} stores · ${st.users} users · ${st.orders} orders · ${inr(st.revenue_cents)} revenue${st.suspended_tenants?` · ${st.suspended_tenants} suspended`:""}`;
+    const tenants=await call("/platform/tenants");
+    $("#platformTenants").innerHTML=tenants.map(t=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid #e5ddd0;border-radius:12px;padding:8px 12px;margin:6px 0;flex-wrap:wrap">
+      <b>${esc(t.name)}</b><span class="note">/store/${esc(t.slug)} · ${t.products} products · ${t.orders} orders · ${inr(t.revenue_cents)}${t.is_suspended?" · SUSPENDED":""}</span>
+      <span style="margin-left:auto;display:flex;gap:6px;align-items:center">
+      <select data-plan-for="${t.id}" aria-label="Plan for ${esc(t.name)}"><option value="free" ${t.plan==="free"?"selected":""}>free</option><option value="growth" ${t.plan==="growth"?"selected":""}>growth</option></select>
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-susp-for="${t.id}" data-next="${t.is_suspended?0:1}">${t.is_suspended?"Unsuspend":"Suspend"}</button></span></div>`).join("");
+    $("#platformTenants").querySelectorAll("[data-plan-for]").forEach(s=>s.onchange=async()=>{try{await call(`/platform/tenants/${s.dataset.planFor}`,{method:"PATCH",body:JSON.stringify({plan:s.value})});toast("Plan updated");}catch(e){toast(e.message)}});
+    $("#platformTenants").querySelectorAll("[data-susp-for]").forEach(b=>b.onclick=async()=>{try{await call(`/platform/tenants/${b.dataset.suspFor}`,{method:"PATCH",body:JSON.stringify({is_suspended:!!+b.dataset.next})});loadInsights().catch(e=>toast(e.message));}catch(e){toast(e.message)}});
+    const stl=await call("/platform/settlements");
+    $("#platformSettlements").innerHTML=stl.settlements.length?stl.settlements.map(s=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid #e5ddd0;border-radius:12px;padding:8px 12px;margin:6px 0;flex-wrap:wrap">
+      <b>${esc(s.name)}</b><span class="note">/store/${esc(s.slug)} · gross ${inr(s.gross_online_paid_cents)} · refunds ${inr(s.refunded_cents)} · est. fee ${inr(s.estimated_gateway_fee_cents)} · settled ${inr(s.total_settled_cents)} · <b>due ${inr(s.net_balance_due_cents)}</b></span>
+      <span style="margin-left:auto"><button class="btn ghost sm" data-payout-for="${s.tenant_id}" data-payout-name="${esc(s.name)}">Record payout</button></span></div>`).join(""):`<p class="note">No stores yet.</p>`;
+    $("#platformSettlements").querySelectorAll("[data-payout-for]").forEach(b=>b.onclick=()=>{
+      $("#payoutForm").dataset.tenantId=b.dataset.payoutFor;
+      $("#payoutFor").textContent="Payout to "+b.dataset.payoutName;
+      $("#poAmount").value=""; $("#poUtr").value=""; $("#poOverride").checked=false;
+      $("#payoutModal").hidden=false;
+    });
+  }
+  await loadPickups().catch(()=>{});
+  const days=+($("#anRange").value||30);
+  const a=await call("/me/analytics?range_days="+days);
+  const card=(label,val)=>`<div class="card" style="margin:0"><p class="note" style="margin:0">${label}</p><b style="font-size:1.3rem">${val}</b></div>`;
+  $("#anCards").innerHTML=card("Revenue",inr(a.revenue_cents))+card("Orders",a.orders)+card("Avg order",inr(a.average_order_cents))+card("Today",inr(a.today_revenue_cents)+" · "+a.today_orders+" order(s)");
+  const max=Math.max(1,...a.daily.map(d=>d.revenue_cents));
+  $("#anDaily").innerHTML=a.daily.map(d=>`<div title="${d.date}: ${inr(d.revenue_cents)} (${d.orders})" style="flex:1;height:${Math.max(2,Math.round(d.revenue_cents/max*100))}%;background:#ff6b1a;border-radius:3px 3px 0 0"></div>`).join("");
+  $("#anTop").innerHTML=a.top_products.length?a.top_products.map((p,i)=>`<div>${i+1}. <b>${esc(p.name)}</b> — ${p.units} sold · ${inr(p.revenue_cents)}</div>`).join(""):`<p class="note">No sales yet in this period.</p>`;
+  $("#anLow").innerHTML=a.low_stock.length?a.low_stock.map(p=>`<div><b>${esc(p.name)}</b> — ${p.stock} left${p.sku?` (${esc(p.sku)})`:""}</div>`).join(""):`<p class="note">Nothing low.</p>`;
+  const coupons=await call("/coupons");
+  $("#couponList").innerHTML=coupons.length?coupons.map(c=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid #e5ddd0;border-radius:12px;padding:10px 12px;margin:8px 0;flex-wrap:wrap">
+    <b>${esc(c.code)}</b><span>${c.kind==="percent"?c.value+"% off":inr(c.value)+" off"}</span><span class="note">used ${c.used_count}${c.usage_limit?"/"+c.usage_limit:""}${c.min_subtotal_cents?" · min "+inr(c.min_subtotal_cents):""}${c.expires_at?" · expires "+esc(c.expires_at.slice(0,10)):""}${c.is_active?"":" · inactive"}</span>
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost" style="margin-top:0;padding:6px 12px" data-cp-toggle="${c.id}" data-next="${c.is_active?0:1}">${c.is_active?"Deactivate":"Activate"}</button>
+    <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-cp-del="${c.id}">Delete</button></span></div>`).join(""):`<p class="note">No coupons yet — create one above (e.g. DIWALI10).</p>`;
+  $("#couponList").querySelectorAll("[data-cp-toggle]").forEach(b=>b.onclick=async()=>{try{await call(`/coupons/${b.dataset.cpToggle}`,{method:"PATCH",body:JSON.stringify({is_active:!!+b.dataset.next})});loadInsights().catch(e=>toast(e.message));}catch(e){toast(e.message)}});
+  $("#couponList").querySelectorAll("[data-cp-del]").forEach(b=>b.onclick=async()=>{try{await call(`/coupons/${b.dataset.cpDel}`,{method:"DELETE"});toast("Coupon deactivated");loadInsights().catch(e=>toast(e.message));}catch(e){toast(e.message)}});
+}
+$("#payoutCancel").addEventListener("click",()=>{$("#payoutModal").hidden=true;});
+$("#payoutForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const tenantId=e.target.dataset.tenantId; if(!tenantId){toast("Pick a store first");return;}
+  try{
+    await call("/platform/settlements/payouts",{method:"POST",
+      headers:{"Idempotency-Key":(crypto.randomUUID?crypto.randomUUID():"payout-"+Date.now())},
+      body:JSON.stringify({tenant_id:tenantId,amount_cents:Math.round((+$("#poAmount").value||0)*100),
+        reference_utr:$("#poUtr").value.trim()||null,override:$("#poOverride").checked})});
+    $("#payoutModal").hidden=true; toast("Payout recorded"); loadInsights().catch(()=>{});
+  }catch(err){toast(err.message)}
+});
+$("#anRange").addEventListener("change",()=>loadInsights().catch(e=>toast(e.message)));
+$("#couponForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const kind=$("#cpKind").value, raw=+$("#cpValue").value;
+  const body={code:$("#cpCode").value.trim(),kind,value:kind==="flat"?Math.round(raw*100):raw,
+    min_subtotal_cents:Math.round((+$("#cpMin").value||0)*100),
+    usage_limit:$("#cpLimit").value?+$("#cpLimit").value:null,
+    expires_at:$("#cpExpires").value?new Date($("#cpExpires").value+"T23:59:59").toISOString():null};
+  try{await call("/coupons",{method:"POST",body:JSON.stringify(body)});toast("Coupon created — customers can use it at checkout now");e.target.reset();loadInsights().catch(()=>{});}catch(err){toast(err.message)}
+});
+$("#settingsForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const body={delivery_charge_cents:Math.round((+$("#stDelivery").value||0)*100),
+    free_delivery_above_cents:$("#stFreeAbove").value===""?null:Math.round(+$("#stFreeAbove").value*100),
+    tax_rate_bps:Math.round((+$("#stTax").value||0)*100),
+    auto_discount_bps:Math.round((+$("#stAutoPct").value||0)*100),
+    auto_discount_min_subtotal_cents:Math.round((+$("#stAutoMin").value||0)*100)};
+  try{await call("/me/checkout-settings",{method:"PUT",body:JSON.stringify(body)});toast("Charges & tax saved — applied at checkout from now on");}catch(err){toast(err.message)}
+});
+
+async function boot(){
+  me = await call("/me");
+  $("#authCard").hidden = true; $("#appCard").hidden = false;
+  $("#whoAmI").textContent = `${me.tenant_name} · ${me.email}${me.is_email_verified===false?" · (email not verified — check your inbox)":""}`;
+  const storeSubUrl = `https://${me.tenant_slug}.freeternity.tech`;
+  $("#storeUrl").textContent = `Live: ${me.tenant_slug}.freeternity.tech (/store/${me.tenant_slug})`;
+  $("#viewStore").href = storeSubUrl;
+  selected = (me.theme && me.theme.template_ids) || [];
+  $("#stDelivery").value=(me.delivery_charge_cents||0)/100;
+  if(me.free_delivery_above_cents!=null) $("#stFreeAbove").value=me.free_delivery_above_cents/100;
+  $("#stTax").value=(me.tax_rate_bps||0)/100;
+  $("#stAutoPct").value=(me.auto_discount_bps||0)/100;
+  $("#stAutoMin").value=(me.auto_discount_min_subtotal_cents||0)/100;
+  if(me.gateway_key_id){ $("#gwKeyId").value=me.gateway_key_id;
+    $("#gatewayStatus").textContent=`Using your own Razorpay keys (key ID ${me.gateway_key_id} saved; secret stored in AWS Secrets Manager). Enter a new secret and save to rotate it.`; }
+  if(me.custom_domain){ $("#dmDomain").value=me.custom_domain;
+    $("#domainStatus").textContent=me.domain_verified_at?`✓ ${me.custom_domain} verified ${me.domain_verified_at.slice(0,10)}.`:`Saved ${me.custom_domain} — point its A record to ${me.ec2_public_ip||""} then Verify DNS.`; }
+  if(me.ec2_public_ip) $("#dmIp").textContent=me.ec2_public_ip;
+  await Promise.all([loadCatalog(), loadProducts(), loadOrders()]);
+  loadInsights().catch(()=>{});
+  loadPhase3Workspace().catch(()=>{});
+  renderTemplates(); renderMixControls(); renderPreview(); renderSetup();
+  try{ const wantTab = sessionStorage.getItem("ft_admin_tab");
+    if(wantTab){ sessionStorage.removeItem("ft_admin_tab");
+      const t = document.querySelector(`.tab[data-tab="${wantTab}"]`); if(t) t.click(); } }catch(_){}
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected", x===b?"true":"false"));
+  document.querySelectorAll("[data-pane]").forEach(p=>p.hidden = p.dataset.pane!==b.dataset.tab);
+  if (b.dataset.tab==="orders") loadOrders().catch(e=>toast(e.message));
+  if (b.dataset.tab==="products") loadProducts().catch(e=>toast(e.message));
+  if (b.dataset.tab==="gallery" && window.FTMediaGallery) window.FTMediaGallery.refresh();
+  if (b.dataset.tab==="ledger") loadLedger().catch(e=>toast(e.message));
+  if (b.dataset.tab==="insights") loadInsights().catch(e=>toast(e.message));
+  if (b.dataset.tab==="xray") xrRefreshStatus().catch(e=>toast(e.message));
+  if (b.dataset.tab==="templates") loadLogoCard().catch(()=>{});
+  if (b.dataset.tab==="studio") loadStudioTab().catch(e=>toast(e.message));
+  if (b.dataset.tab==="growth") loadGrowthTab().catch(e=>toast(e.message));
+  if (b.dataset.tab==="phase4") loadPhase4Tab().catch(e=>toast(e.message));
+  if ($("#wsInspector")) $("#wsInspector").textContent = `Active view: ${b.textContent.trim()} · Store: ${me ? me.tenant_slug : "—"}`;
+});
+document.querySelectorAll("[data-jump-tab]").forEach(btn => btn.onclick = () => {
+  const t = document.querySelector(`.tab[data-tab="${btn.dataset.jumpTab}"]`);
+  if (t) { t.click(); t.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+});
+
+/* ---------- Business X-Ray: embedded diagnostic -> Layout Builder draft ---------- */
+let xrSessionId = null;
+async function xrRefreshStatus(){
+  const statusEl = $("#xrStatus"), applyBtn = $("#xrApplyBtn");
+  if(!statusEl || !applyBtn) return;
+  xrSessionId = null; applyBtn.disabled = true;
+  const sid = localStorage.getItem("xray_session_id");
+  if(!sid){ statusEl.textContent = "No X-Ray yet in this browser — complete and unlock the X-Ray above, then refresh this status."; return; }
+  try{
+    const s = await call(`/xray/session/${encodeURIComponent(sid)}`);
+    if(s.status === "unlocked" && s.handoffContext){
+      xrSessionId = sid;
+      statusEl.textContent = `✓ X-Ray unlocked — score ${s.handoffContext.overallScore}/100 · ${s.handoffContext.archetype}. Applying seeds a draft in your Layout Builder; nothing goes live until you publish there.`;
+      applyBtn.disabled = false;
+    } else {
+      statusEl.textContent = "X-Ray found in this browser but not unlocked yet — unlock it above (WhatsApp/email + consent), then refresh this status.";
+    }
+  }catch(e){
+    statusEl.textContent = "Could not load your X-Ray session — finish/unlock the X-Ray above, then refresh this status.";
+  }
+}
+$("#xrRefreshBtn").onclick = () => xrRefreshStatus().catch(e=>toast(e.message));
+$("#xrApplyBtn").onclick = async () => {
+  if(!xrSessionId) { toast("Unlock your Business X-Ray above first (in this browser)."); return; }
+  const btn = $("#xrApplyBtn"); btn.disabled = true; btn.textContent = "Seeding your Layout Builder draft…";
+  try{
+    await call("/me/xray/apply-to-storefront", {method:"POST", body: JSON.stringify({sessionId: xrSessionId})});
+    toast("X-Ray draft saved — review & publish it in Layout Builder");
+    try{ sessionStorage.setItem("ft_admin_tab", "widgets"); }catch(_){}
+    location.reload();
+  }catch(e){ toast(e.message); btn.textContent = "Draft my storefront from this X-Ray →"; xrRefreshStatus().catch(()=>{}); }
+};
+window.addEventListener("message", e => {
+  if(e.origin !== location.origin) return;
+  if(e.data && e.data.type === "ft-xray-complete"){
+    if(e.data.sessionId){ try{ localStorage.setItem("xray_session_id", e.data.sessionId); }catch(_){} }
+    xrRefreshStatus().catch(()=>{});
+  }
+});
+const xrFrame = $("#xrFrame");
+if(xrFrame) xrFrame.addEventListener("load", () => xrRefreshStatus().catch(()=>{}));
+
+/* ---------- products + S3 upload ---------- */
+async function sha256Hex(file){
+  const buf = await file.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function uploadImage(file, purpose="product"){
+  const sha = await sha256Hex(file);
+  const presigned = await call("/assets/presign",{method:"POST",body:JSON.stringify({
+    purpose, content_type:file.type||"image/jpeg", size_bytes:file.size, sha256:sha})});
+  const asset = presigned.asset;
+  if (presigned.upload && presigned.upload.url){
+    const up = await fetch(presigned.upload.url,{method:"PUT", headers:presigned.upload.headers, body:file});
+    if (!up.ok) throw new Error("Photo upload to S3 failed ("+up.status+")");
+  }
+  const done = await call(`/assets/${asset.id}/complete`,{method:"POST"});
+  return done.id;
+}
+/* ---------- Store logo (top-left header brand) ---------- */
+let storeLogoUrl = "";
+function renderLogoCard(){
+  const box = $("#logoPreviewBox"); if(!box) return;
+  const name = me ? me.tenant_name : "My store";
+  const brand = storeLogoUrl
+    ? `<img src="${esc(storeLogoUrl)}" alt="${esc(name)} logo" style="height:36px;max-width:180px;width:auto;object-fit:contain;border-radius:6px">`
+    : `<b style="font-family:Fraunces,Georgia,serif;font-size:1.15rem">${esc(name)}</b>`;
+  box.innerHTML = `<div style="display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff" aria-label="Your storefront header preview: logo at top-left">${brand}<span class="note" style="margin-left:auto">Shop · Cart</span></div>`;
+  const rm = $("#logoRemoveBtn"); if(rm) rm.hidden = !storeLogoUrl;
+}
+async function loadLogoCard(){
+  try{ const l = await call("/me/studio/layout");
+    storeLogoUrl = (l.draft && l.draft.header && l.draft.header.logoUrl) || "";
+  }catch(_){ storeLogoUrl = ""; }
+  renderLogoCard(); renderPreview();
+}
+async function saveLogoToDraft(url){
+  const l = await call("/me/studio/layout");
+  const draft = l.draft || {version:1, header:{}, sections:[], pages:{}};
+  const hdr = draft.header || {};
+  draft.header = {...hdr, logoUrl: url,
+    logoText: hdr.logoText || (me ? me.tenant_name : "My Store"),
+    logoAlign: hdr.logoAlign || "left"};
+  await call("/me/studio/layout",{method:"PUT", body: JSON.stringify(draft)});
+}
+$("#logoUploadBtn").onclick = async () => {
+  const file = $("#logoFile").files && $("#logoFile").files[0];
+  if(!file){ toast("Choose a logo image first"); return; }
+  if(!me || !me.tenant_slug){ toast("Sign in first, then upload your logo"); return; }
+  const btn = $("#logoUploadBtn"); btn.disabled = true; btn.textContent = "Uploading logo…";
+  try{
+    const id = await uploadImage(file, "logo");
+    const url = `/api/public/${me.tenant_slug}/assets/${id}`;
+    await saveLogoToDraft(url);
+    storeLogoUrl = url; renderLogoCard(); renderPreview();
+    if(window.__ftLbLoad) window.__ftLbLoad();
+    toast("Logo saved — top-left in your header draft. Publish from Layout Builder to go live.");
+  }catch(e){ toast(e.message); }
+  btn.disabled = false; btn.textContent = "Upload logo";
+};
+$("#logoRemoveBtn").onclick = async () => {
+  try{
+    await saveLogoToDraft("");
+    storeLogoUrl = ""; renderLogoCard(); renderPreview();
+    if(window.__ftLbLoad) window.__ftLbLoad();
+    toast("Logo removed — your store name shows at the top-left instead");
+  }catch(e){ toast(e.message); }
+};
+let variantProductId=null;
+async function loadVariants(pid){
+  variantProductId=pid;
+  const p=products.find(x=>x.id===pid);
+  $("#variantBox").hidden=false;
+  $("#variantTitle").textContent="Variants — "+(p?p.name:"");
+  const rows=await call(`/products/${pid}/variants`);
+  $("#variantList").innerHTML=rows.length?rows.map(v=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid #e5ddd0;border-radius:12px;padding:8px 12px;margin:6px 0;flex-wrap:wrap"><b>${esc(v.name)}</b><span>${inr(v.price_cents)}</span><span class="note">stock ${v.stock}${v.sku?" · "+esc(v.sku):""}${v.is_active?"":" · hidden"}</span><span style="margin-left:auto"><button class="btn ghost" style="margin-top:0;padding:6px 12px" data-var-del="${v.id}">Delete</button></span></div>`).join(""):`<p class="note">No variants yet — add sizes/packs above.</p>`;
+  $("#variantList").querySelectorAll("[data-var-del]").forEach(b=>b.onclick=async()=>{try{await call(`/variants/${b.dataset.varDel}`,{method:"DELETE"});loadVariants(pid);}catch(e){toast(e.message)}});
+  $("#variantBox").scrollIntoView({behavior:"smooth"});
+}
+$("#variantForm").addEventListener("submit",async e=>{
+  e.preventDefault(); if(!variantProductId) return;
+  try{ await call(`/products/${variantProductId}/variants`,{method:"POST",body:JSON.stringify({name:$("#vName").value.trim(),price_cents:Math.round(+$("#vPrice").value*100),stock:+$("#vStock").value||0,sku:$("#vSku").value.trim()})});
+    e.target.reset(); $("#vStock").value=10; loadVariants(variantProductId); }catch(err){toast(err.message)}
+});
+$("#gatewayForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  try{ const d=await call("/me/gateway",{method:"PUT",body:JSON.stringify({key_id:$("#gwKeyId").value.trim(),key_secret:$("#gwKeySecret").value,webhook_secret:$("#gwWebhook").value.trim()||null})});
+    $("#gatewayStatus").textContent=`✓ Saved keys (${d.key_id}). Online payment is enabled for this store with your own Razorpay account.`;
+    $("#gwKeySecret").value=""; $("#gwWebhook").value=""; toast("Payment keys saved");
+  }catch(err){toast(err.message)}
+});
+$("#gwDelete").onclick=async()=>{
+  try{ await call("/me/gateway",{method:"DELETE"}); $("#gwKeyId").value="";
+    $("#gatewayStatus").textContent="Your keys removed — this store now falls back to the platform payment settings (if Freeternity enabled them).";
+    toast("Gateway keys removed"); }catch(err){toast(err.message)}
+};
+$("#domainForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  try{ const d=await call("/me/domain",{method:"PUT",body:JSON.stringify({custom_domain:$("#dmDomain").value.trim()||null})});
+    $("#domainStatus").textContent=d.custom_domain?`Saved: ${d.custom_domain}. Now point its A record to ${d.ec2_public_ip} and tap Verify DNS.`:"Domain cleared.";
+    toast("Domain saved"); }catch(err){toast(err.message)}
+});
+$("#dmVerify").onclick=async()=>{
+  try{ const d=await call("/me/domain/verify",{method:"POST"});
+    $("#domainStatus").textContent=d.verified?`✓ ${d.domain} verified — your store now serves there (HTTP live now; HTTPS certificate is issued by the platform next). Test it: https://${d.domain}/`
+      :`Not yet — ${d.domain} resolves to [${(d.resolved||[]).join(", ")||"nothing"}], expected ${d.expected_ip}. Update the A record and try again in a few minutes.`;
+  }catch(err){toast(err.message)}
+};
+
+async function loadProducts(){
+  products = await call("/products");
+  $("#productList").innerHTML = products.length ? `<table><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Photo</th><th>Status</th><th>Actions</th></tr>${
+    products.map(p=>{
+      const extImg = (p.attributes && /^(https?:\/\/|\/api\/public\/)/i.test(p.attributes.image_url||"")) ? p.attributes.image_url : "";
+      const photoCell = extImg ? `<img class="p1-thumb" src="${esc(extImg)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : (p.image_asset_id ? "✓ S3" : "—");
+      return `<tr><td><b>${esc(p.name)}</b><br><small>${esc(p.sku||"")}</small></td><td>${esc(p.category||"—")}</td>
+      <td>${inr(p.price_cents)}</td><td>${p.stock}</td><td>${photoCell}</td><td>${p.is_active?"Active":"Hidden"}</td>
+      <td><button class="btn ghost" style="margin-top:0;padding:6px 12px" data-variants="${p.id}">Variants</button>
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-edit-product="${p.id}">Edit</button>
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-toggle-product="${p.id}" data-next="${p.is_active?0:1}">${p.is_active?"Deactivate":"Activate"}</button></td></tr>`;
+    }).join("")}</table>`
+    : `<p class="note">No products yet — add your first one above.</p>`;
+  $("#productList").querySelectorAll("[data-variants]").forEach(b=>b.onclick=()=>loadVariants(b.dataset.variants));
+  $("#productList").querySelectorAll("[data-edit-product]").forEach(b=>b.onclick=()=>{
+    const p=products.find(x=>x.id===b.dataset.editProduct); if(!p)return;
+    editingId=p.id;
+    $("#pName").value=p.name; $("#pCat").value=p.category||""; $("#pPrice").value=(p.price_cents/100).toFixed(2);
+    $("#pStock").value=p.stock; $("#pSku").value=p.sku||""; $("#pDesc").value=p.description||"";
+    const gUrl = (p.attributes && typeof p.attributes.image_url === "string") ? p.attributes.image_url : "";
+    const gHidden = $("#pGalleryUrl");
+    if (gHidden) {
+      gHidden.value = gUrl;
+      const gp = $("#pGalleryPreview"), gpi = $("#pGalleryPreviewImg"), gpn = $("#pGalleryPreviewName");
+      if (gp && gUrl && /^(https?:\/\/|\/api\/public\/)/i.test(gUrl)) {
+        if (gpi) gpi.src = gUrl;
+        if (gpn) gpn.textContent = gUrl;
+        gp.hidden = false;
+      } else if (gp) {
+        gp.hidden = true;
+      }
+    }
+    $("#pAttrs").value=Object.entries(p.attributes||{}).filter(([k])=>k!=="image_url").map(([k,v])=>k+": "+v).join(", ");
+    $("#pSubmit").textContent="Save changes";
+    $("#productForm").scrollIntoView({behavior:"smooth"});
+    toast("Editing "+p.name+" — change details and save (new photo optional)");
+  });
+  $("#productList").querySelectorAll("[data-toggle-product]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/products/${b.dataset.toggleProduct}`,{method:"PATCH",body:JSON.stringify({is_active:b.dataset.next==="1"})});
+      await loadProducts(); toast("Product updated"); }
+    catch(err){ toast(err.message); }
+  });
+  renderSetup();
+}
+$("#productForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const btn=$("#pSubmit"); btn.disabled=true; btn.textContent="Saving…";
+  try{
+    const file = $("#pImg").files[0];
+    const image_asset_id = file ? await uploadImage(file) : null;
+    const galleryUrl = ($("#pGalleryUrl") && $("#pGalleryUrl").value || "").trim();
+    const attrs={};
+    $("#pAttrs").value.split(",").forEach(part=>{ const i=part.indexOf(":"); if(i>0) attrs[part.slice(0,i).trim()]=part.slice(i+1).trim(); });
+    if (!image_asset_id && galleryUrl && /^(https?:\/\/|\/api\/public\/)/i.test(galleryUrl)) {
+      attrs.image_url = galleryUrl;
+    }
+    const payload = {
+      name:$("#pName").value.trim(), description:$("#pDesc").value, category:$("#pCat").value.trim(),
+      sku:$("#pSku").value.trim(), attributes:attrs, price_cents:Math.round(parseFloat($("#pPrice").value||"0")*100),
+      stock:parseInt($("#pStock").value||"0",10), image_asset_id};
+    if(editingId){
+      if(!image_asset_id && attrs.image_url){
+        payload.image_asset_id = null; // Clear legacy S3 asset when replaced by Gallery photo
+      } else if(!image_asset_id){
+        delete payload.image_asset_id;
+      }
+      await call(`/products/${editingId}`,{method:"PATCH",body:JSON.stringify(payload)});
+      toast("Product updated");
+    }else{
+      await call("/products",{method:"POST",body:JSON.stringify(payload)});
+      toast("Product added");
+    }
+    editingId=null; $("#pSubmit").textContent="Add product";
+    e.target.reset(); $("#pStock").value=10;
+    const gHidden=$("#pGalleryUrl"); if(gHidden){ gHidden.value=""; delete gHidden.dataset.assetName; }
+    const gp=$("#pGalleryPreview"); if(gp) gp.hidden=true;
+    const gpi=$("#pGalleryPreviewImg"); if(gpi) gpi.removeAttribute("src");
+    await loadProducts();
+  }catch(err){ toast(err.message); }
+  finally{ btn.disabled=false; btn.textContent="Add product"; }
+});
+
+/* ---------- template mixer ---------- */
+async function loadCatalog(){
+  catalog = await call("/templates");
+  if (!selected.length && me.theme) selected = me.theme.template_ids || [];
+  if (!selected.length) selected = [catalog[0].id];
+}
+function byId(id){ return catalog.find(t=>t.id===id); }
+function renderTemplates(){
+  $("#templateGrid").innerHTML = catalog.map(t=>{
+    const on = selected.includes(t.id), layer = selected.indexOf(t.id)+1;
+    return `<button type="button" class="tcard" data-tpl="${t.id}" aria-pressed="${on}">
+      <b>${on?`Layer ${layer} · `:""}${esc(t.name)}</b><br><small>${esc(t.category)}</small>
+      <div class="swatches"><span class="sw" style="background:${t.tokens.brand}"></span>
+      <span class="sw" style="background:${t.tokens.accent}"></span><span class="sw" style="background:${t.tokens.bg}"></span></div>
+      <small>${esc(t.blurb)}</small></button>`;
+  }).join("");
+  $("#layerBar").innerHTML = selected.length
+    ? selected.map((id,i)=>`<span class="layer">${i===0?"Base":("Layer "+(i+1))}: ${esc(byId(id)?.name||id)}</span>`).join("")
+    : `<span class="note">Pick at least one template.</span>`;
+  $("#templateGrid").querySelectorAll("[data-tpl]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.tpl, i=selected.indexOf(id);
+    if (i>=0) selected.splice(i,1);
+    else { if (selected.length>=3){ toast("Maximum 3 templates — remove one to add another"); return; } selected.push(id); }
+    renderTemplates(); renderMixControls(); renderPreview();
+  });
+}
+function sourceSelect(kind, key){
+  const opts = selected.map(id=>`<option value="${id}">${esc(byId(id)?.name||id)}</option>`).join("");
+  return `<div><label for="src-${kind}-${key}">${kind==="token"?key+" (tokens)":key+" section"} from</label>
+    <select id="src-${kind}-${key}" data-kind="${kind}" data-key="${key}">${opts}</select></div>`;
+}
+function renderMixControls(){
+  $("#mixControls").innerHTML =
+    GROUPS.map(g=>sourceSelect("token",g)).join("") + SECTIONS.map(s=>sourceSelect("section",s)).join("");
+  // restore saved provenance if present
+  const prov = (me && me.theme && me.theme.provenance) || {};
+  GROUPS.forEach(g=>{ const el=$(`#src-token-${g}`); if(el && prov.tokens?.[g]) el.value=prov.tokens[g]; });
+  SECTIONS.forEach(s=>{ const el=$(`#src-section-${s}`); if(el && prov.sections?.[s]) el.value=prov.sections[s]; });
+  $("#mixControls").querySelectorAll("select").forEach(el=>el.onchange=renderPreview);
+}
+function collectMix(){
+  const base = selected[0];
+  const token_sources={}, section_sources={};
+  GROUPS.forEach(g=>{ const el=$(`#src-token-${g}`); if(el) token_sources[g]=el.value||base; });
+  SECTIONS.forEach(s=>{ const el=$(`#src-section-${s}`); if(el) section_sources[s]=el.value||base; });
+  const token_overrides={brand:$("#ovBrand").value, accent:$("#ovAccent").value};
+  return {template_ids:selected, token_sources, section_sources, token_overrides};
+}
+function localResolve(mix){ // instant preview; server re-validates on save
+  const base=byId(mix.template_ids[0]); if(!base) return null;
+  const tokens={...base.tokens};
+  for (const g of Object.keys(mix.token_sources)){
+    const src=byId(mix.token_sources[g]); if(!src) continue;
+    const keys={palette:["brand","accent","bg","surface","ink","muted"],font:["font_display","font_body"],shape:["radius_px","density"]}[g];
+    keys.forEach(k=>tokens[k]=src.tokens[k]);
+  }
+  Object.assign(tokens, mix.token_overrides);
+  const sections={}; SECTIONS.forEach(s=>{ const src=byId(mix.section_sources[s]||base.id); sections[s]=src?src.sections[s]:base.sections[s]; });
+  return {tokens, sections};
+}
+function renderPreview(){
+  if (!selected.length){ $("#themePreview").innerHTML="<p class='note'>Select a template to preview.</p>"; return; }
+  const r = localResolve(collectMix()); if(!r) return;
+  const t=r.tokens, s=r.sections;
+  $("#themePreview").innerHTML = `<b>Live preview</b> <span class="note">— hero: ${esc(s.hero)} · grid: ${esc(s.grid)} · cards: ${esc(s.card)}</span>
+    <div class="pv-hero" style="background:${t.bg};border:2px solid ${t.brand}">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">${storeLogoUrl?`<img src="${esc(storeLogoUrl)}" alt="${esc(me?me.tenant_name:"My store")} logo" style="height:32px;max-width:170px;width:auto;object-fit:contain;border-radius:6px">`:""}<h3 style="font-family:${t.font_display};color:${t.brand};margin:0">${esc(me?me.tenant_name:"My store")}</h3></div>
+      <p style="color:${t.muted}">Palette, fonts and spacing from your mix. Hero variant “${esc(s.hero)}”.</p>
+      <div class="pv-grid">${[1,2,3].map(i=>`<div class="pv-card" style="box-shadow:${s.card==="elevated"?"0 8px 18px #0003":"none"};border:${s.card==="outline"?"2px solid "+t.brand:"1px solid #0002"};background:${t.surface}"><b>Product ${i}</b><br><span style="color:${t.brand};font-weight:800">₹499</span></div>`).join("")}</div>
+    </div>`;
+  $("#themeState").textContent = "Not saved yet — hit “Save this theme”.";
+}
+$("#ovBrand").addEventListener("input", renderPreview);
+$("#ovAccent").addEventListener("input", renderPreview);
+$("#saveThemeBtn").onclick = async ()=>{
+  try{
+    const saved = await call("/me/theme",{method:"PUT",body:JSON.stringify(collectMix())});
+    me.theme = saved; toast("Theme saved — your storefront is updated");
+    $("#themeState").textContent = "Saved ✓ Layers: " + saved.template_ids.join(" + ");
+  }catch(err){ toast(err.message); }
+};
+$("#saveDraftBtn").onclick = async ()=>{
+  try{
+    const res = await call("/me/theme/draft",{method:"PUT",body:JSON.stringify(collectMix())});
+    toast("Draft saved (buyers still see your live theme)");
+    $("#themeState").textContent = "Draft saved ✓ Click “Preview Draft (1h link)” to inspect before publishing.";
+    if(res && res.has_draft) $("#previewDraftBtn").click();
+  }catch(err){ toast(err.message); }
+};
+$("#previewDraftBtn").onclick = async ()=>{
+  try{
+    const d = await call("/me/theme/preview-token",{method:"POST"});
+    const fullUrl = location.origin + d.preview_url;
+    $("#previewLinkHref").href = d.preview_url;
+    $("#previewLinkMeta").textContent = `${d.has_draft ? "Showing saved draft theme" : "No draft saved yet — showing live theme"} · expires ${new Date(d.expires_at).toLocaleTimeString()}`;
+    $("#previewLinkBox").hidden = false;
+    $("#copyPreviewLinkBtn").onclick = ()=>{
+      navigator.clipboard?.writeText(fullUrl).then(()=>toast("Preview link copied!")).catch(()=>prompt("Copy link:", fullUrl));
+    };
+    toast("1-hour preview link ready");
+  }catch(err){ toast(err.message); }
+};
+$("#publishDraftBtn").onclick = ()=>{
+  window.ftConfirmPublish({
+    title: "Publish theme draft live?",
+    description: "Your saved theme draft (colors, layout, and typography) will immediately replace the live look customers see on your storefront. You can preview the draft link first or save another snapshot anytime.",
+    confirmLabel: "Publish Live",
+    onConfirm: async ()=>{
+      try{
+        const d = await call("/me/theme/publish",{method:"POST"});
+        me.theme = d.theme;
+        $("#previewLinkBox").hidden = true;
+        $("#themeState").textContent = "Published live ✓ Layers: " + (d.theme.template_ids||[]).join(" + ");
+        toast("Draft published to your live storefront!");
+      }catch(err){ toast(err.message); }
+    },
+  });
+};
+
+/* ---------- Shopify one-click URL importer ---------- */
+let impItems = [];
+$("#impPreviewBtn").onclick = async ()=>{
+  const url = ($("#impUrl").value||"").trim();
+  const max_products = +$("#impMax").value || 30;
+  if(!url){ toast("Paste a public Shopify store URL first"); return; }
+  $("#impPreviewBtn").disabled = true; $("#impPreviewBtn").textContent = "Scanning…";
+  $("#impResult").textContent = ""; $("#impWarn").hidden = true; $("#impPreviewList").innerHTML = "";
+  try{
+    const d = await call("/import/shopify/preview",{method:"POST",body:JSON.stringify({url,max_products})});
+    impItems = d.products || [];
+    if(d.currency_warning){ $("#impWarn").textContent = d.currency_warning; $("#impWarn").hidden = false; }
+    $("#impPreviewList").innerHTML = impItems.length
+      ? `<p class="note"><b>${impItems.length}</b> product(s) found (${esc(d.currency)}). Uncheck any item to skip:</p>` +
+        impItems.map(p=>`<label class="p1-preview-row" style="font-weight:500;margin:0;cursor:pointer">
+          <input type="checkbox" data-imp-handle="${esc(p.handle)}" checked style="width:auto;margin:0">
+          ${p.image_url?`<img class="p1-thumb" src="${esc(p.image_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}
+          <span><b>${esc(p.name)}</b><br><small>${esc(p.category||"General")} · ${(p.variants||[]).length} variant(s) · ${inr(p.price_cents)}</small></span>
+        </label>`).join("")
+      : `<p class="note">No public products found on that URL.</p>`;
+    $("#impCommitBtn").hidden = impItems.length === 0;
+  }catch(err){
+    toast(err.message);
+    $("#impResult").textContent = "Error: " + err.message;
+  }finally{
+    $("#impPreviewBtn").disabled = false; $("#impPreviewBtn").textContent = "Preview Catalog";
+  }
+};
+$("#impCommitBtn").onclick = async ()=>{
+  const url = ($("#impUrl").value||"").trim();
+  const max_products = +$("#impMax").value || 30;
+  const selected_handles = Array.from(document.querySelectorAll("[data-imp-handle]:checked")).map(el=>el.dataset.impHandle);
+  if(!selected_handles.length){ toast("Select at least one product to import"); return; }
+  $("#impCommitBtn").disabled = true; $("#impCommitBtn").textContent = "Importing…";
+  try{
+    const res = await call("/import/shopify/commit",{method:"POST",body:JSON.stringify({url,max_products,selected_handles})});
+    $("#impResult").textContent = `Imported ${res.created} product(s), ${res.variants_created} variant(s)` + (res.skipped?` (${res.skipped} duplicate/limit skipped)`:"") + (res.errors&&res.errors.length?` · ${res.errors[0]}`:"");
+    toast(`Imported ${res.created} product(s)!`);
+    $("#impCommitBtn").hidden = true;
+    await loadProducts();
+  }catch(err){
+    toast(err.message);
+    $("#impResult").textContent = "Error: " + err.message;
+  }finally{
+    $("#impCommitBtn").disabled = false; $("#impCommitBtn").textContent = "Import Selected Products";
+  }
+};
+
+/* ---------- orders ---------- */
+async function loadOrders(){
+  orders = await call("/orders");
+  const filtered = orders.filter(o => {
+    if (_omsQueue === "all") return true;
+    if (_omsQueue === "new") return o.status === "new";
+    if (_omsQueue === "pending") return ["confirmed", "packed", "shipped"].includes(o.status);
+    if (_omsQueue === "fulfilled") return o.status === "delivered";
+    if (_omsQueue === "cancelled") return o.status === "cancelled";
+    return true;
+  });
+  $("#orderList").innerHTML = filtered.length ? `<table><tr><th>Order</th><th>Customer</th><th>Total</th><th>SMS</th><th>Status</th></tr>${
+    filtered.map(o=>{
+      const next = Array.isArray(o.allowed_next_statuses) ? o.allowed_next_statuses : (NEXT[o.status]||[]);
+      return `<tr><td><b>#${esc(o.id.slice(0,8))}</b><br><small>${(o.items||[]).reduce((a,i)=>a+i.qty,0)} item(s) · ${esc(o.payment_method||"cod")}</small></td>
+      <td>${esc(o.customer_name)}<br><small>${esc(o.customer_phone||"no phone")}</small></td><td>${inr(o.total_cents)}</td>
+      <td><span class="badge ${esc(o.sms_status)}">${esc(o.sms_status)}</span></td>
+      <td><span class="badge ${esc(o.status)}">${esc(o.status)}</span>
+      ${next.length?`<br><select data-status-for="${o.id}" style="width:auto;margin-top:6px">${next.map(n=>`<option>${n}</option>`).join("")}</select>
+      <button class="btn ghost" style="margin-top:6px;padding:7px 14px" data-apply-status="${o.id}" type="button">Update</button>`:""}
+      <br><button class="btn ghost" style="margin-top:6px;padding:7px 14px" data-details-order="${o.id}" type="button">Details</button>
+      <button class="btn ghost" style="margin-top:6px;padding:7px 14px" data-issue-inv="${o.id}" type="button">GST Invoice</button>
+      <br><span class="badge ${esc(o.payment_status||"unpaid")}">${esc(o.payment_status||"unpaid")}</span>
+      ${o.refunded_cents?`<small> refunded ${inr(o.refunded_cents)}</small>`:""}
+      ${(o.payment_status||"unpaid")==="unpaid"?`<br><button class="btn ghost" style="margin-top:6px;padding:7px 14px" data-markpaid="${o.id}" type="button">Mark paid (cash/UPI)</button>`:""}
+      ${(o.refunded_cents||0)<o.total_cents&&(o.payment_status||"unpaid")!=="unpaid"?`<button class="btn ghost" style="margin-top:6px;padding:7px 14px" data-refund="${o.id}" data-total="${o.total_cents}" data-refunded="${o.refunded_cents||0}" type="button">Refund</button>`:""}</td></tr>
+      <tr><td colspan="5"><div data-order-detail="${o.id}"></div></td></tr>`;
+    }).join("")}</table>` : `<p class="note">No orders yet. Share your storefront link to get your first one.</p>`;
+  $("#orderList").querySelectorAll("[data-apply-status]").forEach(b=>b.onclick=async()=>{
+    const sel = document.querySelector(`[data-status-for="${b.dataset.applyStatus}"]`);
+    try{ const updated = await call(`/orders/${b.dataset.applyStatus}/status`,{method:"PATCH",body:JSON.stringify({status:sel.value})});
+      toast(updated.payment_warning ? updated.payment_warning : "Order updated — customer SMS queued to SNS"); loadOrders(); }
+    catch(err){ toast(err.message); }
+  });
+  $("#orderList").querySelectorAll("[data-markpaid]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/orders/${b.dataset.markpaid}/mark-paid`,{method:"POST"}); toast("Marked paid"); loadOrders(); }
+    catch(err){ toast(err.message); }
+  });
+  $("#orderList").querySelectorAll("[data-refund]").forEach(b=>b.onclick=async()=>{
+    const remaining=+b.dataset.total-(+b.dataset.refunded||0);
+    const ans=prompt(`Refund amount in ₹ (max ${(remaining/100).toFixed(2)}):`, (remaining/100).toFixed(2));
+    if(ans===null) return;
+    const amt=Math.round(parseFloat(ans)*100);
+    if(!amt||amt<=0||amt>remaining){ toast("Enter a valid amount up to "+inr(remaining)); return; }
+    const restock=confirm("Put the items back in stock for this refund? (OK = restock, Cancel = don't)");
+    try{ await call(`/orders/${b.dataset.refund}/refund`,{method:"POST",body:JSON.stringify({amount_cents:amt,restock})}); toast("Refund recorded"); loadOrders(); }
+    catch(err){ toast(err.message); }
+  });
+  $("#orderList").querySelectorAll("[data-details-order]").forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.detailsOrder, cell=document.querySelector(`[data-order-detail="${id}"]`);
+    if(!cell) return;
+    if(cell.innerHTML){ cell.innerHTML=""; return; }
+    cell.innerHTML="<p class='note'>Loading details…</p>";
+    try{
+      const o=await call(`/orders/${id}`);
+      let surveyText="Survey: no survey yet";
+      try{
+        const sv=await call(`/orders/${id}/survey`);
+        surveyText = sv.rating ? `Survey: ${"★".repeat(sv.rating)} — ${esc(sv.comment||"")}` : `Survey: invitation ${esc(sv.status)}`;
+      }catch(_){ /* 404 = no survey rows yet */ }
+      const items=(o.items||[]).map(i=>{
+        const nm=(products.find(p=>p.id===i.product_id)||{}).name||i.product_id.slice(0,8);
+        return `${esc(nm)}${i.variant_name?` (${esc(i.variant_name)})`:""} × ${i.qty} (${inr(i.unit_price_cents*i.qty)})`;
+      }).join("<br>");
+      cell.innerHTML=`<b>Items:</b><br>${items||"—"}<br><b>Delivery address:</b> ${esc(o.delivery_address||"—")}<br><b>Email:</b> ${esc(o.customer_email||"—")}<br><b>Payment:</b> ${esc(o.payment_method||"cod")} · <b>SMS:</b> ${esc(o.sms_status)}<br>${surveyText}`;
+    }catch(err){ cell.textContent=err.message; }
+  });
+  $("#orderList").querySelectorAll("[data-issue-inv]").forEach(b=>b.onclick=async()=>{
+    try{
+      const inv = await call(`/gst/orders/${b.dataset.issueInv}/issue`,{method:"POST",body:"{}"});
+      toast("Invoice ready: "+inv.invoice_number);
+      await openInvoiceHtml(inv.id);
+    }catch(err){ toast(err.message); }
+  });
+  renderSetup();
+}
+
+/* ---------- Store Manager checklist (guided setup + rule-based tips) ---------- */
+function renderSetup(){
+  if(!me) return;
+  const shared = localStorage.getItem("freeternity_shared_"+me.tenant_slug)==="1";
+  const brand = (((me.theme)||{}).tokens||{}).brand || "";
+  const customized = (((me.theme)||{}).template_ids||[]).length>1 || brand.toLowerCase()!=="#ff6b1a";
+  const items = [
+    ["Create your store", true],
+    ["Add your first product", products.length>0],
+    ["Add a product photo (stores with photos sell more)", products.some(p=>p.image_asset_id)],
+    ["Customise your theme in the Theme mixer", customized],
+    ["Share your storefront link", shared],
+    ["Receive your first order", orders.length>0],
+  ];
+  const done = items.filter(i=>i[1]).length;
+  $("#setupProgress").textContent = done+" of "+items.length+" done"+(me.plan?(" · Plan: "+me.plan):"");
+  $("#setupList").innerHTML = items.map(i=>`<li>${i[1]?"✓":"○"} ${esc(i[0])}</li>`).join("");
+  const tips=[];
+  if(products.length && !products.some(p=>p.image_asset_id)) tips.push("Add photos to your products — photo listings get far more orders on WhatsApp-style stores.");
+  const low = products.filter(p=>p.is_active && p.stock<=3).map(p=>p.name);
+  if(low.length) tips.push("Low stock: "+low.join(", ")+" — restock soon.");
+  const fresh = orders.filter(o=>o.status==="new").length;
+  if(fresh) tips.push(fresh+" new order(s) waiting — confirm them in the Orders tab so customers get their SMS.");
+  if(!orders.length) tips.push("No orders yet — copy your storefront link above and share it on WhatsApp/status.");
+  $("#setupTips").innerHTML = tips.length ? `<b>Store Manager tips:</b><br>`+tips.map(esc).join("<br>") : "";
+}
+$("#copyStoreBtn").onclick = async ()=>{
+  if(!me) return;
+  const url=`https://${me.tenant_slug}.freeternity.tech`;
+  try{ await navigator.clipboard.writeText(url); }catch(_){}
+  try{ localStorage.setItem("freeternity_shared_"+me.tenant_slug,"1"); }catch(_){}
+  renderSetup(); toast("Storefront link copied: "+url);
+};
+
+/* ---------- Khata / udhaar ledger ---------- */
+async function loadLedger(){
+  const rows = await call("/ledger/customers");
+  $("#ledgerList").innerHTML = rows.length ? `<table><tr><th>Customer</th><th>Mobile</th><th>Outstanding</th><th>Entries</th><th>Actions</th></tr>${
+    rows.map(c=>`<tr><td><b>${esc(c.name||"—")}</b></td><td>${esc(c.phone)}</td>
+      <td><b>${inr(c.outstanding_cents)}</b></td><td>${c.entry_count}</td>
+      <td><button class="btn ghost" style="margin-top:0;padding:6px 12px" data-ledger-view="${esc(c.phone)}">View khata</button>
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-ledger-pay="${esc(c.phone)}">Record payment</button></td></tr>`).join("")}</table>`
+    : `<p class="note">No udhaar yet. When a customer chooses “Udhaar — pay later” at checkout, it appears here automatically.</p>`;
+  $("#ledgerList").querySelectorAll("[data-ledger-view]").forEach(b=>b.onclick=()=>showLedger(b.dataset.ledgerView).catch(e=>toast(e.message)));
+  $("#ledgerList").querySelectorAll("[data-ledger-pay]").forEach(b=>b.onclick=async()=>{
+    const amt=prompt("Amount received (₹) from "+b.dataset.ledgerPay+":");
+    if(amt===null) return;
+    const rupees=parseFloat(amt);
+    if(!(rupees>0)){ toast("Enter a valid amount in ₹"); return; }
+    try{
+      const res=await call("/ledger/payments",{method:"POST",body:JSON.stringify({customer_phone:b.dataset.ledgerPay,amount_cents:Math.round(rupees*100)})});
+      toast("Payment recorded — outstanding now "+inr(res.outstanding_cents));
+      loadLedger().catch(e=>toast(e.message)); showLedger(b.dataset.ledgerPay).catch(e=>toast(e.message));
+    }catch(err){ toast(err.message); }
+  });
+}
+async function showLedger(phone){
+  const d=await call(`/ledger/customers/${encodeURIComponent(phone)}/entries`);
+  const rows=(d.entries||[]).map(e=>{
+    const signed=e.kind==="credit"?"+":"−";
+    const label={credit:"Udhaar given",payment:"Payment received",reversal:"Order cancelled (reversed)"}[e.kind]||e.kind;
+    return `<tr><td>${esc((e.created_at||"").slice(0,10))}</td><td>${esc(label)}${e.order_id?`<br><small>#${esc(e.order_id.slice(0,8))}</small>`:""}${e.note?`<br><small>${esc(e.note)}</small>`:""}</td><td><b>${signed}${inr(e.amount_cents)}</b></td></tr>`;
+  }).join("");
+  $("#ledgerDetail").innerHTML=`<h2>${esc(d.name||phone)} — khata</h2>
+    <p class="note">Outstanding: <b>${inr(d.outstanding_cents)}</b> · ${esc(phone)}</p>
+    ${rows?`<table><tr><th>Date</th><th>Detail</th><th>Amount</th></tr>${rows}</table>`:`<p class="note">No entries yet.</p>`}`;
+}
+
+/* ---------- Growth, AI & APIs (Phases 2 & 3) ---------- */
+async function loadGrowthTab(){
+  const prodOpts = products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${inr(p.price_cents)}</option>`).join("");
+  if ($("#drProd")) $("#drProd").innerHTML = prodOpts || `<option value="">Add a product first</option>`;
+  if ($("#aiProd")) $("#aiProd").innerHTML = `<option value="">Store / General</option>` + prodOpts;
+
+  const [drafts, rules, tokens, hooks] = await Promise.all([
+    call("/draft-orders").catch(()=>[]),
+    call("/automations").catch(()=>[]),
+    call("/integrations/tokens").catch(()=>[]),
+    call("/integrations/webhooks").catch(()=>[]),
+  ]);
+
+  $("#draftList").innerHTML = drafts.length ? drafts.map(d=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;flex-wrap:wrap">
+    <div><b>${esc(d.customer_name)}</b> (${esc(d.customer_phone)}) · ${inr(d.total_cents)} <span class="badge ${d.status==='converted'?'sent':'packed'}">${esc(d.status)}</span>
+    <br><small>${(d.items||[]).map(i=>i.qty+'x '+esc(i.name)).join(", ")}</small></div>
+    <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+      ${d.whatsapp_url?`<a class="btn ghost" style="margin-top:0;padding:6px 12px;text-decoration:none" target="_blank" rel="noopener" href="${esc(d.whatsapp_url)}">WhatsApp ↗</a>`:""}
+      ${d.status==="draft"?`<button class="btn" style="margin-top:0;padding:6px 12px" data-dr-conv="${d.id}" data-dr-pm="cod">→ COD</button>
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-dr-conv="${d.id}" data-dr-pm="udhaar">→ Udhaar</button>`:""}
+    </span></div>`).join("") : `<p class="note">No draft orders yet.</p>`;
+  $("#draftList").querySelectorAll("[data-dr-conv]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/draft-orders/${b.dataset.drConv}/convert`,{method:"POST",body:JSON.stringify({payment_method:b.dataset.drPm})});
+      toast("Draft converted to live order!"); loadGrowthTab(); loadOrders().catch(()=>{}); }catch(e){toast(e.message)}
+  });
+
+  $("#autoList").innerHTML = rules.length ? rules.map(r=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;flex-wrap:wrap">
+    <div><b>${esc(r.name)}</b> · <span class="badge">${esc(r.trigger)}</span> · delay ${r.delay_minutes}m <span class="badge ${r.active?'sent':''}">${r.active?'active':'paused'}</span>
+    <br><small>${esc(r.message_template)}</small></div>
+    <span style="margin-left:auto;display:flex;gap:6px">
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-au-tog="${r.id}" data-next="${r.active?0:1}">${r.active?'Pause':'Resume'}</button>
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-au-del="${r.id}">Delete</button>
+    </span></div>`).join("") : `<p class="note">No automation rules yet — tap a preset above to enable.</p>`;
+  $("#autoList").querySelectorAll("[data-au-tog]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/automations/${b.dataset.auTog}`,{method:"PATCH",body:JSON.stringify({active:!!+b.dataset.next})}); loadGrowthTab(); }catch(e){toast(e.message)}
+  });
+  $("#autoList").querySelectorAll("[data-au-del]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/automations/${b.dataset.auDel}`,{method:"DELETE"}); loadGrowthTab(); }catch(e){toast(e.message)}
+  });
+
+  $("#tokList").innerHTML = tokens.length ? tokens.map(t=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;flex-wrap:wrap">
+    <div><b>${esc(t.name)}</b> <code>${esc(t.token_prefix)}</code> ${t.revoked_at?`<span class="badge cancelled">revoked</span>`:`<span class="badge sent">active</span>`}
+    <br><small>${esc((t.scopes||[]).join(", "))}</small></div>
+    ${t.revoked_at?"":`<button class="btn ghost" style="margin-left:auto;margin-top:0;padding:6px 12px" data-tok-rev="${t.id}">Revoke</button>`}</div>`).join("") : `<p class="note">No API tokens created yet.</p>`;
+  $("#tokList").querySelectorAll("[data-tok-rev]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/integrations/tokens/${b.dataset.tokRev}`,{method:"DELETE"}); toast("Token revoked"); loadGrowthTab(); }catch(e){toast(e.message)}
+  });
+
+  $("#whList").innerHTML = hooks.length ? hooks.map(w=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;flex-wrap:wrap">
+    <div><b>${esc(w.url)}</b> <span class="badge ${w.cb_state==='closed'?'sent':w.cb_state==='open'?'cancelled':'packed'}">CB: ${esc(w.cb_state)}</span>
+    <br><small>Topics: ${esc((w.topics||[]).join(", "))} · ok ${w.cb_success_count} / fail ${w.cb_failure_count}</small></div>
+    <span style="margin-left:auto;display:flex;gap:6px">
+      ${w.cb_state!=='closed'?`<button class="btn ghost" style="margin-top:0;padding:6px 12px" data-wh-rst="${w.id}">Reset CB</button>`:""}
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" data-wh-del="${w.id}">Delete</button>
+    </span></div>`).join("") : `<p class="note">No webhook endpoints registered yet.</p>`;
+  $("#whList").querySelectorAll("[data-wh-rst]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/integrations/webhooks/${b.dataset.whRst}/reset-breaker`,{method:"POST"}); toast("Circuit breaker reset"); loadGrowthTab(); }catch(e){toast(e.message)}
+  });
+  $("#whList").querySelectorAll("[data-wh-del]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/integrations/webhooks/${b.dataset.whDel}`,{method:"DELETE"}); toast("Webhook deleted"); loadGrowthTab(); }catch(e){toast(e.message)}
+  });
+}
+
+document.querySelectorAll("[data-auto-preset]").forEach(b=>b.onclick=async()=>{
+  try{ await call(`/automations/presets/${b.dataset.autoPreset}`,{method:"POST"}); toast("Automation preset enabled!"); loadGrowthTab(); }catch(e){toast(e.message)}
+});
+$("#draftForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const pid = $("#drProd").value; if(!pid){ toast("Add a product first"); return; }
+  try{
+    const d = await call("/draft-orders",{method:"POST",body:JSON.stringify({
+      customer_name:$("#drName").value.trim(), customer_phone:$("#drPhone").value.trim(),
+      delivery_address:$("#drAddr").value.trim(), discount_cents:Math.round((+$("#drDisc").value||0)*100),
+      items:[{product_id:pid, qty:+$("#drQty").value||1}],
+    })});
+    e.target.reset(); toast("Draft created — tap WhatsApp to share!"); loadGrowthTab();
+  }catch(err){ toast(err.message); }
+});
+$("#aiRunForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  try{
+    const res = await call("/ai/run",{method:"POST",body:JSON.stringify({
+      capability:$("#aiCap").value, language:$("#aiLang").value,
+      product_id:$("#aiProd").value||null,
+    })});
+    const out = $("#aiOutBox"); out.hidden = false;
+    const text = res.output.message || res.output.body || res.output.meta_description || res.output.alt_text || JSON.stringify(res.output);
+    out.innerHTML = `<b>Suggestion (${esc(res.capability)} · ${esc(res.language)})</b>
+      <p style="margin:6px 0;white-space:pre-wrap">${esc(text)}</p>
+      <div class="p1-btn-row"><button class="btn ghost" type="button" id="aiCopyBtn">Copy</button>
+      <button class="btn ghost" type="button" data-ai-fb="accepted">👍 Accept</button>
+      <button class="btn ghost" type="button" data-ai-fb="rejected">👎 Reject</button></div>`;
+    $("#aiCopyBtn").onclick = ()=>navigator.clipboard?.writeText(text).then(()=>toast("Copied!"));
+    out.querySelectorAll("[data-ai-fb]").forEach(fb=>fb.onclick=async()=>{
+      try{ await call(`/ai/generations/${res.id}/feedback`,{method:"POST",body:JSON.stringify({feedback:fb.dataset.aiFb})}); toast("Feedback saved"); }catch(er){toast(er.message)}
+    });
+  }catch(err){ toast(err.message); }
+});
+$("#tokForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  try{
+    const scopes = $("#tokScopes").value.split(",").map(s=>s.trim()).filter(Boolean);
+    const res = await call("/integrations/tokens",{method:"POST",body:JSON.stringify({name:$("#tokName").value.trim(), scopes})});
+    const box = $("#tokOnceBox"); box.hidden = false;
+    box.innerHTML = `<b>Copy now — shown once:</b><br><code style="word-break:break-all">${esc(res.token)}</code>`;
+    e.target.reset(); toast("API token created"); loadGrowthTab();
+  }catch(err){ toast(err.message); }
+});
+$("#whForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  try{
+    const topics = $("#whTopics").value.split(",").map(s=>s.trim()).filter(Boolean);
+    const res = await call("/integrations/webhooks",{method:"POST",body:JSON.stringify({url:$("#whUrl").value.trim(), topics})});
+    toast("Webhook registered! Secret: " + (res.signing_secret||"").slice(0,14) + "…");
+    e.target.reset(); loadGrowthTab();
+  }catch(err){ toast(err.message); }
+});
+
+/* ---------- Phase 4: Indian GST, Gift Cards, Loyalty & DPDP ---------- */
+async function openInvoiceHtml(invId){
+  const r = await fetch(api(`/gst/invoices/${invId}/html`),{headers:token?{"Authorization":"Bearer "+token}:{}});
+  if(!r.ok) throw new Error("Could not render invoice ("+r.status+")");
+  const htmlText = await r.text();
+  const blob = new Blob([htmlText], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  window.open(url, "_blank", "noopener");
+  setTimeout(()=>URL.revokeObjectURL(url), 60000);
+}
+
+async function loadPhase4Tab(){
+  const [states, gstSet, invoices, gcs, lyCfg, wallets, policy] = await Promise.all([
+    call("/gst/states").catch(()=>[]),
+    call("/gst/settings").catch(()=>null),
+    call("/gst/invoices").catch(()=>[]),
+    call("/gift-cards").catch(()=>[]),
+    call("/loyalty/config").catch(()=>null),
+    call("/loyalty/wallets").catch(()=>[]),
+    call("/privacy/policy").catch(()=>null),
+  ]);
+  if(states.length){
+    $("#gstState").innerHTML = states.map(s=>`<option value="${esc(s.code)}">${esc(s.code)} — ${esc(s.name)}</option>`).join("");
+  }
+  if(gstSet){
+    $("#gstLegal").value = gstSet.legal_name || "";
+    $("#gstin").value = gstSet.gstin || "";
+    $("#gstState").value = gstSet.state_code || "07";
+    $("#gstPrefix").value = gstSet.invoice_prefix || "FT";
+    $("#gstRate").value = String(gstSet.default_gst_rate_bps ?? 500);
+    $("#gstHsn").value = gstSet.default_hsn_code || "9983";
+    $("#gstAddr").value = gstSet.trade_address || "";
+    $("#gstComp").checked = !!gstSet.is_composition;
+  }
+  $("#gstInvoiceList").innerHTML = invoices.length ? invoices.map(inv=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;flex-wrap:wrap">
+    <div><b>${esc(inv.invoice_number)}</b> <span class="badge ${inv.status==='issued'?'sent':'cancelled'}">${esc(inv.status)}</span>
+    <br><small>${esc((inv.buyer||{}).name||"")} · ${inr(inv.grand_total_cents)} · ${inv.is_composition?"Bill of Supply":(inv.is_inter_state?`IGST ${inr(inv.igst_cents)}`:`CGST ${inr(inv.cgst_cents)} + SGST ${inr(inv.sgst_cents)}`)}</small></div>
+    <span style="margin-left:auto;display:flex;gap:6px">
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" type="button" data-inv-print="${inv.id}">View / Print</button>
+      ${inv.status==='issued'?`<button class="btn ghost" style="margin-top:0;padding:6px 12px" type="button" data-inv-void="${inv.id}">Void</button>`:""}
+    </span></div>`).join("") : `<p class="note">No invoices issued yet — click “GST Invoice” on any order in the Orders &amp; SMS tab.</p>`;
+  $("#gstInvoiceList").querySelectorAll("[data-inv-print]").forEach(b=>b.onclick=()=>openInvoiceHtml(b.dataset.invPrint).catch(e=>toast(e.message)));
+  $("#gstInvoiceList").querySelectorAll("[data-inv-void]").forEach(b=>b.onclick=async()=>{
+    const reason = prompt("Reason for voiding this invoice:");
+    if(!reason || reason.trim().length<3) return;
+    try{ await call(`/gst/invoices/${b.dataset.invVoid}/void`,{method:"POST",body:JSON.stringify({reason:reason.trim()})}); toast("Invoice voided"); loadPhase4Tab(); }catch(e){toast(e.message)}
+  });
+
+  $("#gcList").innerHTML = gcs.length ? gcs.map(c=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;flex-wrap:wrap">
+    <div><code>${esc(c.masked_code)}</code> <b>${inr(c.balance_cents)}</b> <small>/ ${inr(c.initial_cents)}</small> <span class="badge ${c.active?'sent':'cancelled'}">${c.active?'active':'disabled'}</span>
+    <br><small>${esc(c.recipient_name||"Bearer")} ${esc(c.recipient_phone||"")}</small></div>
+    <span style="margin-left:auto;display:flex;gap:6px">
+      ${c.active && c.balance_cents>0?`<button class="btn ghost" style="margin-top:0;padding:6px 12px" type="button" data-gc-red="${c.id}" data-gc-bal="${c.balance_cents}">Redeem</button>`:""}
+      <button class="btn ghost" style="margin-top:0;padding:6px 12px" type="button" data-gc-tog="${c.id}" data-next="${c.active?0:1}">${c.active?'Disable':'Enable'}</button>
+    </span></div>`).join("") : `<p class="note">No gift cards issued yet.</p>`;
+  $("#gcList").querySelectorAll("[data-gc-red]").forEach(b=>b.onclick=async()=>{
+    const rs = prompt(`Redeem amount in ₹ (max ${(b.dataset.gcBal/100).toFixed(2)}):`);
+    if(rs===null) return;
+    const amt = Math.round(parseFloat(rs)*100);
+    if(!(amt>0)) return toast("Enter a valid amount");
+    try{ await call(`/gift-cards/${b.dataset.gcRed}/redeem`,{method:"POST",body:JSON.stringify({amount_cents:amt})}); toast("Gift card redeemed"); loadPhase4Tab(); }catch(e){toast(e.message)}
+  });
+  $("#gcList").querySelectorAll("[data-gc-tog]").forEach(b=>b.onclick=async()=>{
+    try{ await call(`/gift-cards/${b.dataset.gcTog}`,{method:"PATCH",body:JSON.stringify({active:!!+b.dataset.next})}); loadPhase4Tab(); }catch(e){toast(e.message)}
+  });
+
+  if(lyCfg){
+    $("#lyEnabled").checked = !!lyCfg.enabled;
+    $("#lyEarn").value = lyCfg.earn_points_per_100_inr ?? 5;
+    $("#lyVal").value = ((lyCfg.point_value_paise ?? 100)/100).toFixed(2);
+    $("#lyMin").value = lyCfg.min_redeem_points ?? 50;
+    $("#lyMaxPct").value = lyCfg.max_redeem_pct ?? 25;
+  }
+  $("#lyWalletList").innerHTML = wallets.length ? wallets.map(w=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;flex-wrap:wrap">
+    <b>${esc(w.customer_name||w.customer_phone)}</b> <span class="note">${esc(w.customer_phone)}</span>
+    <span style="margin-left:auto"><b>${w.points_balance} pts</b> (${inr(w.rupee_value_cents)})</span></div>`).join("") : `<p class="note">No loyalty wallets yet.</p>`;
+
+  if(policy){
+    const logs = (policy.recent_actions||[]).slice(0,5).map(a=>`<li><code>${esc(a.action)}</code> · hash <code>${esc(a.subject_hash_prefix)}…</code> · ${esc((a.created_at||"").slice(0,10))}</li>`).join("");
+    $("#dpdpPolicy").innerHTML = `<p class="note"><b>Policy:</b> ${esc(policy.framework)} — ${esc(policy.note)}</p>${logs?`<ul class="note" style="padding-left:18px">${logs}</ul>`:""}`;
+  }
+}
+
+$("#gstSettingsForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  try{
+    await call("/gst/settings",{method:"PUT",body:JSON.stringify({
+      legal_name:$("#gstLegal").value.trim(), gstin:$("#gstin").value.trim(),
+      state_code:$("#gstState").value, invoice_prefix:$("#gstPrefix").value.trim(),
+      default_gst_rate_bps:+$("#gstRate").value, default_hsn_code:$("#gstHsn").value.trim(),
+      trade_address:$("#gstAddr").value.trim(), is_composition:$("#gstComp").checked,
+    })});
+    toast("GST settings saved"); loadPhase4Tab();
+  }catch(err){ toast(err.message); }
+});
+$("#gcForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  try{
+    const d = await call("/gift-cards",{method:"POST",body:JSON.stringify({
+      amount_cents:Math.round((+$("#gcAmt").value||0)*100),
+      recipient_name:$("#gcName").value.trim(), recipient_phone:$("#gcPhone").value.trim(),
+      note:$("#gcNote").value.trim(),
+    })});
+    const box = $("#gcOnceBox"); box.hidden = false;
+    box.innerHTML = `<b>Copy Gift Card Code Now — shown once:</b><br><code style="font-size:1.1rem">${esc(d.code)}</code>`;
+    e.target.reset(); toast("Gift card issued!"); loadPhase4Tab();
+  }catch(err){ toast(err.message); }
+});
+$("#lyCfgForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  try{
+    await call("/loyalty/config",{method:"PUT",body:JSON.stringify({
+      enabled:$("#lyEnabled").checked, earn_points_per_100_inr:+$("#lyEarn").value||5,
+      point_value_paise:Math.round((+$("#lyVal").value||1)*100),
+      min_redeem_points:+$("#lyMin").value||50, max_redeem_pct:+$("#lyMaxPct").value||25,
+    })});
+    toast("Loyalty rules saved"); loadPhase4Tab();
+  }catch(err){ toast(err.message); }
+});
+$("#lyEarnBtn").onclick = async()=>{
+  try{
+    const d = await call("/loyalty/wallets/earn",{method:"POST",body:JSON.stringify({
+      customer_phone:$("#lyPhone").value.trim(), order_amount_cents:Math.round((+$("#lyOrderAmt").value||0)*100),
+    })});
+    toast(`+${d.points_earned} pts awarded (balance: ${d.points_balance})`); loadPhase4Tab();
+  }catch(err){ toast(err.message); }
+};
+$("#lyRedeemBtn").onclick = async()=>{
+  try{
+    const d = await call("/loyalty/wallets/redeem",{method:"POST",body:JSON.stringify({
+      customer_phone:$("#lyPhone").value.trim(), points:+$("#lyPts").value||0,
+      order_total_cents:Math.round((+$("#lyOrderAmt").value||0)*100),
+    })});
+    toast(`Redeemed ${d.points_redeemed} pts = ${inr(d.discount_cents)} off`); loadPhase4Tab();
+  }catch(err){ toast(err.message); }
+};
+$("#dpLookupBtn").onclick = async()=>{
+  try{
+    const d = await call("/privacy/lookup",{method:"POST",body:JSON.stringify({phone:$("#dpPhone").value.trim(),email:$("#dpEmail").value.trim()})});
+    const box = $("#dpdpResult"); box.hidden = false;
+    box.innerHTML = `<b>Subject #${esc(d.subject_hash_prefix)}…</b> · Orders: ${d.orders_total} (open: ${d.open_orders}) · Khata due: ${inr(d.khata_outstanding_cents)} · Can erase: <b>${d.can_erase?"YES":"NO"}</b>${d.block_reasons.length?` <span class="badge cancelled">${esc(d.block_reasons.join(", "))}</span>`:""}`;
+  }catch(err){ toast(err.message); }
+};
+$("#dpExportBtn").onclick = async()=>{
+  try{
+    const d = await call("/privacy/export",{method:"POST",body:JSON.stringify({phone:$("#dpPhone").value.trim(),email:$("#dpEmail").value.trim()})});
+    const blob = new Blob([JSON.stringify(d, null, 2)], {type:"application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dpdp-export.json"; a.click();
+    toast("DPDP data export downloaded"); loadPhase4Tab();
+  }catch(err){ toast(err.message); }
+};
+$("#dpEraseBtn").onclick = async()=>{
+  if(!confirm("Anonymize all personal identifiers for this customer? Tax invoice numbers & totals stay intact. This cannot be undone.")) return;
+  try{
+    const d = await call("/privacy/erase",{method:"POST",body:JSON.stringify({phone:$("#dpPhone").value.trim(),email:$("#dpEmail").value.trim(),confirm:true})});
+    const box = $("#dpdpResult"); box.hidden = false;
+    box.innerHTML = `<b>Erased ✓</b> (${esc(d.subject_hash_prefix)}…) — ${esc(d.note)}`;
+    toast("Customer PII anonymized"); loadPhase4Tab();
+  }catch(err){ toast(err.message); }
+};
+
+boot().catch(()=>{
+  const preSlug = new URLSearchParams(location.search).get("slug");
+  if (preSlug) {
+    const clean = preSlug.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
+    if ($("#crSlug")) $("#crSlug").value = clean;
+    if ($("#liSlug")) $("#liSlug").value = clean;
+    const regTab = $("#tabCreate");
+    if (regTab) regTab.click();
+  }
+});
+
+/* ---------- Studio tab: Leads, BI Integrations & AI Copilot ---------- */
+async function loadStudioTab(){
+  const [ov, leads, ints] = await Promise.all([
+    call("/me/studio/overview").catch(()=>null),
+    call("/me/studio/leads").catch(()=>[]),
+    call("/me/studio/integrations").catch(()=>({items:[]})),
+  ]);
+  const ovEl = $("#stOverview");
+  if (ovEl && ov) {
+    const biCount = (ov.bi_active || []).length;
+    const aiCount = (ov.ai_active || []).length;
+    ovEl.innerHTML = `<b>${esc(ov.tenant_name || me.tenant_name)}</b> · Readiness score: <b>${ov.readiness_score ?? "—"}</b> · Products: <b>${ov.active_products ?? products.length}</b> · New orders: <b>${ov.new_orders ?? 0}</b> · BI active: <b>${biCount}</b> · AI active: <b>${aiCount}</b> · Leads: <b>${ov.leads_total ?? (leads||[]).length}</b>`;
+  }
+  const leadsEl = $("#stLeadsList");
+  if (leadsEl) {
+    const rows = Array.isArray(leads) ? leads : [];
+    leadsEl.innerHTML = rows.length
+      ? rows.map(l => `<div class="item"><div><b>${esc(l.name || l.email || l.phone || "Visitor")}</b> <span class="badge sent">${esc(l.kind || "lead")}</span><div class="note">${esc(l.email || "")}${l.phone ? " · " + esc(l.phone) : ""}${l.message ? " — " + esc(l.message) : ""}</div></div><span class="note">${esc((l.created_at || "").slice(0, 10))}</span></div>`).join("")
+      : `<p class="note">No leads yet. Add an <b>Email signup</b> or <b>Contact form</b> widget in Layout Builder and click Publish Live.</p>`;
+  }
+  const intGrid = $("#stIntGrid");
+  if (intGrid) {
+    const items = (ints && ints.items) || [];
+    intGrid.innerHTML = items.length ? items.map(it => {
+      const cfg = it.config || {};
+      const fields = Array.isArray(it.fields) ? it.fields : [];
+      const inputsHtml = fields.map(f => {
+        const fname = typeof f === "string" ? f : f.key;
+        const flabel = typeof f === "string" ? f : (f.label || f.key);
+        const fph = typeof f === "string" ? f : (f.placeholder || flabel);
+        const rawVal = cfg[fname];
+        const val = Array.isArray(rawVal) ? rawVal.join(", ") : (rawVal ?? "");
+        return `<label style="font-size:.78rem;margin:6px 0 2px">${esc(flabel)}</label>
+          <input type="text" data-int-field="${esc(fname)}" value="${esc(val)}" placeholder="${esc(fph)}">`;
+      }).join("");
+      return `<div class="p1-box" data-int-card="${esc(it.provider)}" style="margin:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <b>${esc(it.label || it.provider)}</b>
+          <label style="margin:0;display:flex;gap:5px;align-items:center;font-weight:700;font-size:.82rem">
+            <input type="checkbox" data-int-en ${it.enabled ? "checked" : ""}> On
+          </label>
+        </div>
+        <p class="note" style="margin:4px 0 6px">${esc(it.description || it.category || "")}</p>
+        ${inputsHtml}
+        <button class="btn ghost" type="button" data-int-save="${esc(it.provider)}" style="margin-top:8px">Save ${esc(it.provider)}</button>
+      </div>`;
+    }).join("") : `<p class="note">No integrations returned.</p>`;
+    intGrid.querySelectorAll("[data-int-save]").forEach(btn => {
+      btn.onclick = async () => {
+        const prov = btn.dataset.intSave;
+        const card = btn.closest("[data-int-card]");
+        const en = card && card.querySelector("[data-int-en]");
+        const cfg = {};
+        if (card) card.querySelectorAll("[data-int-field]").forEach(inp => {
+          const f = inp.dataset.intField;
+          const v = inp.value.trim();
+          if (!v) return;
+          cfg[f] = f === "events" ? v.split(",").map(x=>x.trim()).filter(Boolean) : v;
+        });
+        try {
+          await call(`/me/studio/integrations/${encodeURIComponent(prov)}`, {
+            method: "PUT",
+            body: JSON.stringify({ enabled: !!(en && en.checked), config: cfg }),
+          });
+          toast(`Saved ${prov} integration`);
+          loadStudioTab().catch(()=>{});
+        } catch (err) { toast(err.message); }
+      };
+    });
+  }
+}
+if ($("#stRefreshBtn")) $("#stRefreshBtn").onclick = () => loadStudioTab().catch(e => toast(e.message));
+if ($("#stAiForm")) $("#stAiForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const prompt = ($("#stAiInput").value || "").trim();
+  if (!prompt) return;
+  const log = $("#stAiLog");
+  const addMsg = (txt, who) => {
+    const d = document.createElement("div");
+    d.className = "p1-box";
+    d.style.cssText = who === "me" ? "margin:0;align-self:flex-end;background:var(--brand);color:#fff;max-width:85%" : "margin:0;align-self:flex-start;max-width:90%;white-space:pre-wrap";
+    d.textContent = txt;
+    log.appendChild(d);
+  };
+  addMsg(prompt, "me");
+  $("#stAiInput").value = "";
+  try {
+    const res = await call("/me/studio/ai/assist", { method: "POST", body: JSON.stringify({ mode: "custom", prompt }) });
+    addMsg((res.reply || JSON.stringify(res)) + (res.source === "bedrock" ? " [Bedrock AI]" : " [Live Store Data]"), "ai");
+  } catch (err) { addMsg("⚠️ " + err.message, "ai"); }
+});
+
+/* ---------- Phase 3: Forecast, Snapshots/Rollback, Reorders, CSV, OMS Queues, Marketplaces, Docked AI Manager ---------- */
+let _fcPeriod = "weekly", _omsQueue = "all", _aiLang = "en";
+async function loadForecast(period){
+  _fcPeriod = period || _fcPeriod;
+  $("#fcWeeklyBtn").setAttribute("aria-pressed", _fcPeriod === "weekly" ? "true" : "false");
+  $("#fcMonthlyBtn").setAttribute("aria-pressed", _fcPeriod === "monthly" ? "true" : "false");
+  try {
+    const d = await call(`/me/analytics/forecast?period=${_fcPeriod}`);
+    $("#fcMeta").textContent = `${d.assumptions} (Range: last ${d.data_range_days} days)`;
+    const body = $("#fcBody");
+    if (!d.actuals.length && !d.forecast_available) {
+      body.innerHTML = `<p class="note"><b>Not enough data</b> — ${esc(d.message)}</p>`;
+      return;
+    }
+    const items = [...d.actuals.slice(-6), ...(d.forecast_available ? d.forecast : [])];
+    body.innerHTML = `<div class="ws-forecast-bars">${items.map(x => `<div class="ws-fbar ${x.kind==="estimate"?"est":""}"><b>${esc(x.period)}</b> <span class="note">${x.kind==="estimate"?"Estimate":"Actual"}</span><div>${inr(x.revenue_cents)} · ${x.orders} ord</div></div>`).join("")}</div>` +
+      (d.forecast_available ? "" : `<p class="note" style="margin-top:6px"><b>Not enough data</b> for forecast yet (need 3+ active ${esc(_fcPeriod)} periods).</p>`);
+  } catch (e) { $("#fcBody").innerHTML = `<p class="note">${esc(e.message)}</p>`; }
+}
+$("#fcWeeklyBtn").onclick = () => loadForecast("weekly");
+$("#fcMonthlyBtn").onclick = () => loadForecast("monthly");
+
+async function loadSnapshots(){
+  const sel = $("#wsSnapSelect");
+  try {
+    const d = await call("/me/storefront/snapshots");
+    const items = d.items || [];
+    sel.innerHTML = items.length
+      ? items.map(s => `<option value="${esc(s.id)}">v${s.version} — ${esc(s.note || "Published")}</option>`).join("")
+      : `<option value="">No snapshots yet</option>`;
+    $("#wsLeftStatus").textContent = `Store: ${me.tenant_slug} · ${items.length} immutable snapshot(s)`;
+  } catch (_) {}
+}
+$("#wsSaveSnapBtn").onclick = async () => {
+  try {
+    const note = prompt("Snapshot note (optional):", "Published checkpoint") || "";
+    const d = await call("/me/storefront/snapshots", { method: "POST", body: JSON.stringify({ note }) });
+    toast(`Saved immutable snapshot v${d.version}`);
+    loadSnapshots();
+  } catch (e) { toast(e.message); }
+};
+$("#wsRollbackBtn").onclick = async () => {
+  const sid = $("#wsSnapSelect").value;
+  if (!sid) { toast("Select a published snapshot first."); return; }
+  if (!confirm("Roll back live storefront to this published snapshot? This creates a new audited snapshot version.")) return;
+  try {
+    const d = await call(`/me/storefront/snapshots/${encodeURIComponent(sid)}/rollback`, { method: "POST", body: JSON.stringify({ note: "Manual rollback" }) });
+    toast(`Rolled back to v${d.restored_from_version} (new snapshot v${d.version})`);
+    loadSnapshots();
+  } catch (e) { toast(e.message); }
+};
+
+async function loadMarketplaces(){
+  const box = $("#wsMarketplaces");
+  try {
+    const d = await call("/me/marketplaces");
+    box.innerHTML = (d.items || []).map(m => `<div class="ws-mkt-row">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+        <b>${esc(m.label)}</b>
+        <span class="badge ${m.status==="connected"?"sent":"cancelled"}">${esc(m.status.replace(/_/g," "))}</span>
+      </div>
+      ${m.last_error ? `<div class="note" style="color:#b91c1c;font-size:.76rem">${esc(m.last_error)}</div>` : ""}
+      <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap">
+        <button type="button" class="ws-qbtn" data-mkt-consent="${esc(m.channel)}" data-mkt-val="${m.consent_granted?"0":"1"}" style="padding:3px 8px;font-size:.74rem">${m.consent_granted?"Revoke consent":"Grant consent"}</button>
+        <button type="button" class="ws-qbtn" data-mkt-sync="${esc(m.channel)}" style="padding:3px 8px;font-size:.74rem">Retry sync</button>
+      </div>
+    </div>`).join("");
+    box.querySelectorAll("[data-mkt-consent]").forEach(btn => btn.onclick = async () => {
+      try {
+        await call(`/me/marketplaces/${encodeURIComponent(btn.dataset.mktConsent)}/consent`, { method: "PUT", body: JSON.stringify({ granted: btn.dataset.mktVal === "1" }) });
+        loadMarketplaces();
+      } catch (e) { toast(e.message); }
+    });
+    box.querySelectorAll("[data-mkt-sync]").forEach(btn => btn.onclick = async () => {
+      try {
+        const res = await call(`/me/marketplaces/${encodeURIComponent(btn.dataset.mktSync)}/sync`, { method: "POST" });
+        toast(res.message || "Sync queued");
+      } catch (e) { toast(e.message); loadMarketplaces(); }
+    });
+  } catch (e) { box.innerHTML = `<p class="note">${esc(e.message)}</p>`; }
+}
+
+async function loadReorders(){
+  const box = $("#reorderList");
+  try {
+    const d = await call("/me/inventory/reorders");
+    const items = d.items || [];
+    box.innerHTML = items.length
+      ? items.map(r => `<div class="item"><div><b>${esc(r.supplier_name)}</b> · ${esc(r.sku || "general")} × ${r.reorder_qty} <span class="badge sent">${esc(r.status)}</span></div><span class="note">${inr(r.unit_cost_cents * r.reorder_qty)}</span></div>`).join("")
+      : `<p class="note">No supplier reorders yet.</p>`;
+  } catch (e) { box.innerHTML = `<p class="note">${esc(e.message)}</p>`; }
+}
+$("#reorderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await call("/me/inventory/reorders", { method: "POST", body: JSON.stringify({
+      supplier_name: $("#roSupplier").value.trim(), sku: $("#roSku").value.trim(),
+      reorder_qty: +$("#roQty").value || 1, unit_cost_cents: Math.round((+$("#roCost").value || 0) * 100),
+    }) });
+    e.target.reset(); toast("Draft supplier reorder saved"); loadReorders();
+  } catch (err) { toast(err.message); }
+});
+$("#invExportCsvBtn").onclick = () => { location.href = "/api/me/inventory/export.csv"; };
+$("#invToggleCsvBtn").onclick = () => { $("#invCsvBox").hidden = !$("#invCsvBox").hidden; };
+$("#invCsvImportBtn").onclick = async () => {
+  try {
+    const res = await call("/me/inventory/import.csv", { method: "POST", body: JSON.stringify({ csv_text: $("#invCsvText").value }) });
+    $("#invCsvResult").textContent = `Imported ${res.created} product(s).` + (res.errors.length ? ` Skipped: ${res.errors.join("; ")}` : "");
+    toast(`Imported ${res.created} product(s)`); loadProducts().catch(()=>{});
+  } catch (e) { $("#invCsvResult").textContent = e.message; }
+};
+
+async function loadOmsQueues(q){
+  _omsQueue = q || _omsQueue;
+  try {
+    const d = await call(`/me/orders/queues?queue=${encodeURIComponent(_omsQueue)}&limit=50`);
+    document.querySelectorAll("[data-oms-q]").forEach(btn => {
+      const k = btn.dataset.omsQ;
+      const lbl = k.charAt(0).toUpperCase() + k.slice(1);
+      btn.textContent = `${lbl} (${(d.counts && d.counts[k]) || 0})`;
+      btn.setAttribute("aria-pressed", k === _omsQueue ? "true" : "false");
+    });
+  } catch (_) {}
+}
+document.querySelectorAll("[data-oms-q]").forEach(btn => btn.onclick = () => {
+  loadOmsQueues(btn.dataset.omsQ);
+  loadOrders().catch(()=>{});
+});
+
+$("#wsAiForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const prompt = ($("#wsAiInput").value || "").trim();
+  if (!prompt) return;
+  const log = $("#wsAiLog");
+  const add = (txt, who) => {
+    const el = document.createElement("div");
+    el.className = "ws-ai-msg" + (who === "me" ? " me" : "");
+    el.textContent = txt;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  };
+  add(prompt, "me");
+  $("#wsAiInput").value = "";
+  try {
+    const res = await call("/me/studio/ai/assist", { method: "POST", body: JSON.stringify({ mode: "custom", prompt: `[lang:${_aiLang}] ${prompt}` }) });
+    add(res.reply || "Done", "ai");
+  } catch (err) { add("Error: " + err.message, "ai"); }
+});
+
+const _approvalIdemKeys = new Map();
+const _approvalConflicts = new Map();
+function approvalIdemKey(id, ver){
+  const slot = `${id}:v${ver}`;
+  if (!_approvalIdemKeys.has(slot)) {
+    const rand = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    _approvalIdemKeys.set(slot, `ap-${id.slice(0, 12)}-v${ver}-${rand}`);
+  }
+  return _approvalIdemKeys.get(slot);
+}
+function approvalStatusBadge(status){
+  const s = String(status || "").trim();
+  if (s === "blocked_provider_unverified") {
+    return `<span class="badge" style="background:#fffbeb;color:#8a5a00;border:1px solid #f6c85f">Blocked · Provider Unverified</span>`;
+  }
+  if (s === "executed" || s === "approved") {
+    return `<span class="badge sent">${esc(s === "executed" ? "Executed" : "Approved")}</span>`;
+  }
+  if (s === "pending") return `<span class="badge new">Pending</span>`;
+  if (s === "superseded" || s === "expired") {
+    return `<span class="badge" style="background:#fffbeb;color:#8a5a00;border:1px solid #f6c85f">${esc(s)}</span>`;
+  }
+  return `<span class="badge cancelled">${esc(s || "unknown")}</span>`;
+}
+function formatApprovalDelta(entry){
+  if (typeof entry === "string") return entry;
+  if (entry && typeof entry === "object") {
+    if (entry.message) return entry.message;
+    if (entry.summary) return entry.summary;
+    const field = entry.field || entry.label || entry.key || "Field";
+    if (entry.before !== undefined || entry.after !== undefined) {
+      return `${field}: ${JSON.stringify(entry.before)} -> ${JSON.stringify(entry.after)}`;
+    }
+    return JSON.stringify(entry);
+  }
+  return String(entry);
+}
+async function submitApproval(id, ver, refreshConfirmed, currentVersion){
+  const baseVer = refreshConfirmed && currentVersion ? currentVersion : ver;
+  const key = refreshConfirmed
+    ? `${approvalIdemKey(id, baseVer)}:rc-${baseVer}`
+    : approvalIdemKey(id, baseVer);
+  const body = {
+    version: baseVer,
+    expectedVersion: baseVer,
+    idempotencyKey: key,
+    note: refreshConfirmed ? "Confirmed after reviewing drift in workspace" : "Approved in workspace",
+  };
+  if (refreshConfirmed) body.refreshConfirmed = true;
+  const res = await call(`/me/approvals/${encodeURIComponent(id)}/approve`, {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+  _approvalConflicts.delete(id);
+  const notif = res.notification_status || res.notificationStatus || "";
+  if (res.idempotentReplay || res.idempotent_replay) {
+    toast("Already executed (duplicate tap safely ignored)");
+  } else if (notif === "blocked_provider_unverified" || res.status === "blocked_provider_unverified") {
+    toast("Action saved — notification blocked (provider unverified)");
+  } else {
+    toast(`Executed (${res.status || "approved"})`);
+  }
+  await Promise.all([loadApprovals(), loadSnapshots(), loadProducts(), loadReorders()]);
+}
+
+async function loadApprovals(){
+  const box = $("#wsApprovalsList");
+  if (!box) return;
+  try {
+    const d = await call("/me/approvals");
+    const items = (d.items || []).slice(0, 6);
+    if (!items.length) { box.innerHTML = `<p class="note" style="font-size:.78rem">No approval proposals yet.</p>`; return; }
+    box.innerHTML = items.map(p => {
+      const conflict = _approvalConflicts.get(p.id);
+      const notif = p.notification_status || p.notificationStatus || "";
+      const notifPill = notif === "blocked_provider_unverified"
+        ? ` <span class="badge" style="background:#fffbeb;color:#8a5a00;border:1px solid #f6c85f">Blocked · Provider Unverified</span>`
+        : "";
+      const conflictHtml = conflict ? `<div role="alert" style="margin-top:6px;padding:8px;border-radius:9px;background:#fffbeb;border:1px solid #f6c85f;color:#8a5a00;font-size:.74rem">
+        <strong>Store data changed since preview</strong>
+        <div style="margin:3px 0">${esc(conflict.detail || "Review the changes below before confirming.")}</div>
+        ${conflict.delta.length ? `<ul style="margin:4px 0 6px 16px;padding:0">${conflict.delta.map(x => `<li>${esc(formatApprovalDelta(x))}</li>`).join("")}</ul>` : ""}
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">
+          <button type="button" class="ws-qbtn" data-ap-refresh-confirm="${esc(p.id)}" data-ap-ver="${conflict.currentVersion || p.version}" style="padding:3px 9px;font-size:.72rem;background:#9a3c07;color:#fff;border-color:#9a3c07">Refresh &amp; Confirm</button>
+          <button type="button" class="ws-qbtn" data-ap-dismiss="${esc(p.id)}" style="padding:3px 8px;font-size:.72rem">Dismiss</button>
+        </div>
+      </div>` : "";
+      return `<div style="border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.76rem;background:#faf8f4">
+      <div style="display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap">
+        <b>${esc(p.action_type)} v${p.version}</b>
+        <span>${approvalStatusBadge(p.status)}${notifPill}</span>
+      </div>
+      <div class="note" style="margin:3px 0">${esc(p.rationale)}</div>
+      <div class="note" style="color:#9a3412"><em>${esc(p.estimated_impact)}</em></div>
+      <details style="margin-top:4px"><summary style="cursor:pointer;font-weight:700">Before / After diff</summary>
+        <pre style="white-space:pre-wrap;word-break:break-word;font-size:.7rem;margin:4px 0">BEFORE: ${esc(JSON.stringify(p.before))}\nAFTER: ${esc(JSON.stringify(p.after))}</pre>
+      </details>
+      ${conflictHtml}
+      ${p.status === "pending" ? `<div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">
+        <button type="button" class="ws-qbtn" data-ap-ok="${esc(p.id)}" data-ap-ver="${p.version}" style="padding:3px 8px;font-size:.72rem;background:#065f46;color:#fff;border-color:#065f46">Approve</button>
+        <button type="button" class="ws-qbtn" data-ap-mod="${esc(p.id)}" data-ap-ver="${p.version}" style="padding:3px 8px;font-size:.72rem">Modify</button>
+        <button type="button" class="ws-qbtn" data-ap-rej="${esc(p.id)}" data-ap-ver="${p.version}" style="padding:3px 8px;font-size:.72rem;color:#b91c1c">Reject</button>
+      </div>` : ""}
+    </div>`;
+    }).join("");
+    box.querySelectorAll("[data-ap-ok]").forEach(btn => btn.onclick = async () => {
+      const id = btn.dataset.apOk;
+      const ver = +btn.dataset.apVer;
+      btn.disabled = true;
+      try {
+        await submitApproval(id, ver, false, null);
+      } catch (e) {
+        if (e && e.status === 409 && e.code === "PROPOSAL_STALE") {
+          const ed = e.data || {};
+          _approvalConflicts.set(id, {
+            detail: e.message || "Proposal is stale — review updated state before confirming.",
+            delta: Array.isArray(ed.delta) ? ed.delta : [],
+            currentVersion: Number(ed.currentVersion || ed.current_version || ver) || ver,
+          });
+          await loadApprovals();
+        } else {
+          toast(e.message);
+          loadApprovals();
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    box.querySelectorAll("[data-ap-refresh-confirm]").forEach(btn => btn.onclick = async () => {
+      const id = btn.dataset.apRefreshConfirm;
+      const ver = +btn.dataset.apVer;
+      btn.disabled = true;
+      try {
+        await submitApproval(id, ver, true, ver);
+      } catch (e) {
+        if (e && e.status === 409 && e.code === "PROPOSAL_STALE") {
+          const ed = e.data || {};
+          _approvalConflicts.set(id, {
+            detail: e.message || "State changed again — please review and retry.",
+            delta: Array.isArray(ed.delta) ? ed.delta : [],
+            currentVersion: Number(ed.currentVersion || ed.current_version || ver) || ver,
+          });
+        } else {
+          toast(e.message);
+        }
+        await loadApprovals();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    box.querySelectorAll("[data-ap-dismiss]").forEach(btn => btn.onclick = () => {
+      _approvalConflicts.delete(btn.dataset.apDismiss);
+      loadApprovals();
+    });
+    box.querySelectorAll("[data-ap-rej]").forEach(btn => btn.onclick = async () => {
+      try {
+        await call(`/me/approvals/${encodeURIComponent(btn.dataset.apRej)}/reject`, {
+          method: "POST", body: JSON.stringify({ version: +btn.dataset.apVer, note: "Rejected by merchant" }),
+        });
+        _approvalConflicts.delete(btn.dataset.apRej);
+        toast("Proposal rejected"); loadApprovals();
+      } catch (e) { toast(e.message); }
+    });
+    box.querySelectorAll("[data-ap-mod]").forEach(btn => btn.onclick = async () => {
+      const note = prompt("Updated rationale for new proposal version (v+1):", "Modified by merchant");
+      if (!note) return;
+      try {
+        const target = items.find(x => x.id === btn.dataset.apMod);
+        const mod = await call(`/me/approvals/${encodeURIComponent(btn.dataset.apMod)}/modify`, {
+          method: "POST", body: JSON.stringify({ expected_version: +btn.dataset.apVer, after: (target && target.after) || {}, rationale: note }),
+        });
+        _approvalConflicts.delete(btn.dataset.apMod);
+        toast(`Created v${mod.version} — fresh approval required`); loadApprovals();
+      } catch (e) { toast(e.message); }
+    });
+  } catch (e) { box.innerHTML = `<p class="note">${esc(e.message)}</p>`; }
+}
+async function loadGstWalletSummary(){
+  const box = $("#wsGstSummary");
+  if (!box) return;
+  try {
+    const g = await call("/me/gst/wallet-summary");
+    box.innerHTML = `Orders: <b>${g.source_order_count}</b> · Est. Tax: <b>${inr(g.tax_cents)}</b> · Subtotal: <b>${inr(g.subtotal_cents)}</b><br>` +
+      (g.orders_with_zero_tax_count ? `<span style="color:#9a3412">${g.orders_with_zero_tax_count} order(s) have ₹0 tax recorded.</span><br>` : "") +
+      `<small>${esc(g.disclaimer)}</small>`;
+  } catch (e) { box.textContent = e.message; }
+}
+$("#refreshApprovalsBtn").onclick = () => loadApprovals();
+$("#aiScaffoldBtn").onclick = async () => {
+  try {
+    const r = await call("/me/ai/storefront/scaffold-from-blueprint", { method: "POST" });
+    toast(`Draft saved (not published). Proposal v${r.proposal.version} awaiting approval.`);
+    loadApprovals();
+  } catch (e) { toast(e.message); }
+};
+$("#aiGstPropBtn").onclick = async () => {
+  const period = prompt("GST reconciliation period label (e.g. 2026-12):", new Date().toISOString().slice(0, 7));
+  if (!period) return;
+  try {
+    const r = await call("/me/gst/reconcile/propose", { method: "POST", body: JSON.stringify({ period_label: period, notes: "Manual CA review checkpoint" }) });
+    toast(`GST reconciliation proposal v${r.proposal.version} created`);
+    loadApprovals();
+  } catch (e) { toast(e.message); }
+};
+
+async function loadPhase3Workspace(){
+  try {
+    const ob = await fetch("/api/v1/onboarding/profile", { credentials: "same-origin" }).then(r => r.ok ? r.json() : null);
+    if (ob && ob.language) { _aiLang = ob.language; $("#wsAiLang").textContent = ob.language.toUpperCase(); }
+  } catch (_) {}
+  await Promise.all([loadForecast("weekly"), loadSnapshots(), loadMarketplaces(), loadReorders(), loadOmsQueues("all"), loadApprovals(), loadGstWalletSummary()]);
+  if ($("#wsInspector")) $("#wsInspector").textContent = `Store: ${me.tenant_slug} · AI language: ${_aiLang.toUpperCase()}`;
+}
+</script>
+<script>
+/* Keyboard navigation for tablists: ←/→/Home/End move and activate tabs */
+(function(){
+  document.querySelectorAll('.tabs[role="tablist"]').forEach(function(list){
+    var tabs=Array.prototype.slice.call(list.querySelectorAll('.tab'));
+    if(tabs.length<2) return;
+    list.addEventListener('keydown', function(e){
+      if(['ArrowRight','ArrowLeft','Home','End'].indexOf(e.key)<0) return;
+      var i=tabs.indexOf(document.activeElement);
+      if(i<0) return;
+      e.preventDefault();
+      var j = e.key==='ArrowRight' ? (i+1)%tabs.length
+            : e.key==='ArrowLeft' ? (i-1+tabs.length)%tabs.length
+            : e.key==='Home' ? 0 : tabs.length-1;
+      tabs[j].focus(); tabs[j].click();
+    });
+  });
+})();
+</script>
+<script>
+/* Accessible Publish Live confirmation modal shared by Theme Mixer & Layout Builder */
+window.ftConfirmPublish = (function(){
+  let modal = null, opener = null, activeConfirm = null, keyHandler = null;
+  function close(){
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    if (keyHandler) { document.removeEventListener("keydown", keyHandler); keyHandler = null; }
+    activeConfirm = null;
+    if (opener && typeof opener.focus === "function") opener.focus();
+    opener = null;
+  }
+  function ensure(){
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "ftPublishConfirmModal";
+    modal.className = "ft-pub-backdrop";
+    modal.hidden = true;
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "ftPubTitle");
+    modal.setAttribute("aria-describedby", "ftPubDesc");
+    modal.innerHTML = `<div class="ft-pub-modal">
+      <div class="ft-pub-head">
+        <h3 id="ftPubTitle">Publish live?</h3>
+        <button type="button" class="ft-pub-btn ft-pub-x" id="ftPubClose" aria-label="Close publish confirmation">Close</button>
+      </div>
+      <div class="ft-pub-body">
+        <p id="ftPubDesc"></p>
+        <p class="ft-pub-note">Draft changes will replace your live customer storefront right away.</p>
+      </div>
+      <div class="ft-pub-foot">
+        <button type="button" class="ft-pub-btn" id="ftPubCancel">Keep as Draft</button>
+        <button type="button" class="ft-pub-btn primary" id="ftPubConfirm">Publish Live</button>
+      </div>
+    </div>`;
+    document.body.appendChild(modal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    modal.querySelector("#ftPubClose").addEventListener("click", close);
+    modal.querySelector("#ftPubCancel").addEventListener("click", close);
+    modal.querySelector("#ftPubConfirm").addEventListener("click", async () => {
+      const fn = activeConfirm;
+      close();
+      if (typeof fn === "function") await fn();
+    });
+    return modal;
+  }
+  return function openConfirm(opts){
+    const o = opts || {};
+    const bd = ensure();
+    opener = document.activeElement;
+    activeConfirm = o.onConfirm || null;
+    bd.querySelector("#ftPubTitle").textContent = o.title || "Publish live?";
+    bd.querySelector("#ftPubDesc").textContent = o.description || "This will immediately replace your live customer storefront.";
+    bd.querySelector("#ftPubConfirm").textContent = o.confirmLabel || "Publish Live";
+    bd.hidden = false;
+    keyHandler = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key === "Tab") {
+        const focusables = Array.from(bd.querySelectorAll("button:not([disabled])"));
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", keyHandler);
+    bd.querySelector("#ftPubCancel").focus();
+  };
+})();
+</script>
+  <script src="/builder-data.js?v=20261228e"></script>
+  <script src="/layout-builder.js?v=20261228e"></script>
+  <script src="/media-gallery.js?v=20261228"></script>
+  <script src="/saleor-admin.js?v=20261228f"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  var VALID_ROUTES = ['overview', 'analytics', 'tenants', 'billing', 'flags', 'developers', 'integrations', 'rbac', 'audit', 'alerts', 'settings'];
+  var VALID_ROUTES = ['overview', 'analytics', 'tenants', 'billing', 'flags', 'developers', 'integrations', 'rbac', 'audit', 'alerts', 'settings', 'merchant'];
   var currentRoute = 'overview';
   var pendingAuditQuery = null;
   var chordPending = false;

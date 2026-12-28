@@ -20,7 +20,8 @@
     { id: 'rbac',         label: 'Users & Access', section: 'Governance', icon: 'users', shortcut: 'G U' },
     { id: 'audit',        label: 'Audit Log', section: 'Governance', icon: 'audit', shortcut: 'G A' },
     { id: 'alerts',       label: 'Alerts & Rules', section: 'Governance', icon: 'bell', shortcut: 'G R' },
-    { id: 'settings',     label: 'Workspace Settings', section: 'System', icon: 'settings', shortcut: 'G S' }
+    { id: 'settings',     label: 'Workspace Settings', section: 'System', icon: 'settings', shortcut: 'G S' },
+    { id: 'merchant',     label: 'Merchant Admin', section: 'Delivery', icon: 'code', shortcut: 'G M' }
   ];
 
   var RBAC_MODULES = [
